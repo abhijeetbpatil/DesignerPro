@@ -1,0 +1,954 @@
+﻿<!doctype html>
+<html class="no-js " lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=Edge">
+    <meta content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" name="viewport">
+    <meta name="description"
+        content="DesignPro Makes It Easy for You to build Personalised Objects also offers Highest Quality Customised Printing.">
+
+    <title>:: DesignPro ::</title>
+    <!-- Favicon-->
+    <link rel="icon" href="favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+    <!-- Custom Css -->
+    <link rel="stylesheet" href="assets/vendor/spectrum/spectrum.min.css">
+    <!-- <link rel="stylesheet" href="assets/vendor/dropzone/dropzone.min.css"> -->
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/color_skins.css">
+</head>
+
+<body class="theme-black menu_sm">
+
+    <!-- Page Loader -->
+    <div class="page-loader-wrapper">
+        <div class="loader">
+            <div class="m-t-30"><img src="assets/images/logo.svg" width="48" height="48" alt="Alpino"></div>
+            <p>Please wait...</p>
+        </div>
+    </div>
+
+    <!-- <div class="overlay"></div> Overlay For Sidebars -->
+
+    <!-- Left Sidebar -->
+    <aside id="minileftbar" class="minileftbar">
+        <ul class="menu_list">
+            <li>
+                <a href="javascript:void(0);" class="bars"></a>
+                <a class="navbar-brand" href="#"><img src="assets/images/logo.svg" alt="Alpino"></a>
+            </li>
+            <li><a href="javascript:startNewDesign();" title="New"><i class="material-icons">fiber_new</i></a></li>
+            <li><a href="javascript:void(0);" class="menu-sm"><i class="zmdi zmdi-swap"></i></a></li>
+            <li class="menuapp-btn"><a href="javascript:void(0);"><i class="material-icons">view_comfy</i></a></li>
+            <li class="shape-btn"><a href="javascript:void(0);"><i class="material-icons">grade</i></a></li>
+            <li class="pattern-btn"><a href="javascript:void(0);" title="Pattern"><i class="material-icons">texture</i></a></li>
+            <li>
+                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ><i class="material-icons">add_a_photo</i> </a>
+                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
+                    <div id="file-drop-region">                                
+                        <div id="dropzone-box">
+                            <a href="javascript:void(0)" id="close-drop-reg" class="close">&times;</a>
+                            <input type="file" id="upload-image" class="dropzone"  >
+                        </div>
+                    </div>
+                </div>            
+            </li>
+            <li>
+                <a href="javascript:save();">
+                    <i class="material-icons">save</i>
+                </a>
+            </li>
+
+            <li><a href="javascript:void(0);" class="btn_overlay hidden-sm-down"><i
+                        class="material-icons">search</i></a></li>
+            <li><a href="javascript:void(0);" title="Contact List"><i class="material-icons">3d_rotation</i></a></li>
+
+            <li><a href="javascript:void(0);"> <i class="material-icons">local_printshop</i></a></li>
+            
+            <li><a href="javascript:void(0);" class="fullscreen" data-provide="fullscreen"><i
+                        class="zmdi zmdi-fullscreen"></i></a></li>
+            <li class="power">
+                <a href="javascript:void(0);" class="js-right-sidebar"><i
+                        class="zmdi zmdi-settings zmdi-hc-spin"></i></a>
+                <a href="javascript:void(0);" class="mega-menu"><i class="zmdi zmdi-power"></i></a>
+            </li>
+        </ul>
+    </aside>
+
+    <aside class="right_menu">
+
+        <div id="product-catlog" class="menu-app catlog">
+            <div class="menu-title">Product Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">
+                    <li><img src="./design-artifacts/products/classic-tshirt.png"></li>
+                    <li><img src="./design-artifacts/products/crew_front.png"></li>
+                    <li><img src="./design-artifacts/products/classic-polo-tee.png"></li>
+                    <li><img src="./design-artifacts/products/sweatshirt.png"></li>
+                    <li><img src="./design-artifacts/products/full-hoodie.png"></li>
+                    <li><img src="./design-artifacts/products/classic-woman-tee.png"></li>
+                    <li><img src="./design-artifacts/products/hoodie.png"></li>
+                    <li><img src="./design-artifacts/products/baby-body-suite.png"></li>
+                    <li><img src="./design-artifacts/products/kid-tee.png"></li>
+                    <li><img src="./design-artifacts/products/apron.png"></li>
+                    <li><img src="./design-artifacts/products/mug.png"></li>
+                    <li><img src="./design-artifacts/products/mug-1.png"></li>
+                    <li><img src="./design-artifacts/products/mug-2.png"></li>
+                    <li><img src="./design-artifacts/products/mug-3.png"></li>
+                    <li><img src="./design-artifacts/products/bag.png"></li>
+                    <li><img src="./design-artifacts/products/bottle.png"></li>
+                    <li><img src="./design-artifacts/products/cap.png"></li>
+                    <li><img src="./design-artifacts/products/key-chain-2.png"></li>
+                    <li><img src="./design-artifacts/products/key-chain.png"></li>
+                    <li><img src="./design-artifacts/products/magnet-2.png"></li>
+                    <li><img src="./design-artifacts/products/magnet.png"></li>
+                    <li><img src="./design-artifacts/products/mouse-pad.png"></li>
+                    <li><img src="./design-artifacts/products/pillow-sq.png"></li>
+                    <li><img src="./design-artifacts/products/pillow-wide.png"></li>
+                    <li><img src="./design-artifacts/products/pillow.png"></li>
+                    <li><img src="./design-artifacts/products/pen-2.png"></li>
+                    <li><img src="./design-artifacts/products/pencil.png"></li>
+                    <li><img src="./design-artifacts/products/puzzle.png"></li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="pattern-catlog" class="menu-app catlog">
+            <div class="menu-title">Pattern Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">                     
+                </ul>
+            </div>
+        </div>
+
+        <div id="shape-catlog" class="menu-app catlog">
+            <div class="menu-title">Shape Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">                     
+                </ul>
+            </div>
+        </div>
+
+        <div id="leftsidebar" class="sidebar">
+            <div class="menu">
+                <ul class="list">
+                    <li class="header">Options</li>
+                    <!-- <li> <a href="#"><i class="zmdi zmdi-home"></i><span>Dashboard</span></a></li> -->
+
+                    <li><a href="javascript:removeSelected();" title="Delete"> <i
+                                class="material-icons text-danger">delete</i><span>Delete</span></a></li>
+
+                    <li><a href="javascript:Clone();" title="Clone Selected Object"> <i
+                                class="material-icons">content_copy</i><span>Clone</span></a></li>
+
+                    <!-- <li><a href="javascript:Paste();" title="Paste"> <i
+                                class="material-icons">content_paste</i><span>Paste</span></a></li> -->
+
+                    <li><a href="javascript:canvas.undo();" title="Undo"> <i
+                                class="material-icons">undo</i><span>Undo</span></a></li>
+
+                    <li><a href="javascript: canvas.redo();" title="Redo"> <i
+                                class="material-icons">redo</i><span>Redo</span></a></li>
+
+                    <li><a href="javascript:horizontalMirror();" title="Flip Horizontal"> <i
+                                class="material-icons zmdi-hc-rotate-90">flip</i><span>Flip Horizontal</span></a></li>
+
+                    <li><a href="javascript:verticalMirror();" title="Flip Vertical"> <i
+                                class="material-icons">flip</i><span>Flip Vertical</span></a></li>
+
+                    <li><a href="javascript:bringForward();" title="Bring Forward"> <i
+                                class="material-icons">flip_to_front</i><span>Bring Front</span></a></li>
+
+                    <li><a href="javascript:sendBackwards();" title="Send Backward"> <i
+                                class="material-icons">flip_to_back</i><span>Send Back</span></a></li>
+
+                    <li><a href="javascript:void(0);" class="menu-toggle" title="Color Palette"><i
+                                class="zmdi zmdi-palette"></i><span>Color</span>
+                        </a>
+                        <ul class="ml-menu color-preview">
+                            <li class="tool-item" title="White" data-color="#ffffff"
+                                style="background-color:#ffffff;border: solid 1px #CCC;"></li>
+                            <li class="tool-item" title="Gray" data-color="#f0f0f0" style="background-color:#f0f0f0;">
+                            </li>
+                            <li class="tool-item" title="Charcoal" data-color="#5b5b5b"
+                                style="background-color:#5b5b5b;"></li>
+                            <li class="tool-item" title="Black" data-color="#222222" style="background-color:#222222;">
+                            </li>
+                            <li class="tool-item" title="Heather Orange" data-color="#fc8d74"
+                                style="background-color:#fc8d74;"></li>
+                            <li class="tool-item" title="Heather Dark Chocolate" data-color="#432d26"
+                                style="background-color:#432d26;"></li>
+                            <li class="tool-item" title="Salmon" data-color="#eead91" style="background-color:#eead91;">
+                            </li>
+                            <li class="tool-item" title="Chesnut" data-color="#806355"
+                                style="background-color:#806355;"></li>
+                            <li class="tool-item" title="Dark Chocolate" data-color="#382d21"
+                                style="background-color:#382d21;"></li>
+                            <li class="tool-item" title="Citrus Yellow" data-color="#faef93"
+                                style="background-color:#faef93;"></li>
+                            <li class="tool-item" title="Avocado" data-color="#aeba5e"
+                                style="background-color:#aeba5e;"></li>
+                            <li class="tool-item" title="Kiwi" data-color="#8aa140" style="background-color:#8aa140;">
+                            </li>
+                            <li class="tool-item" title="Irish Green" data-color="#1f6522"
+                                style="background-color:#1f6522;"></li>
+                            <li class="tool-item" title="Scrub Green" data-color="#13afa2"
+                                style="background-color:#13afa2;"></li>
+                            <li class="tool-item" title="Teal Ice" data-color="#b8d5d7"
+                                style="background-color:#b8d5d7;"></li>
+                            <li class="tool-item" title="Heather Sapphire" data-color="#15aeda"
+                                style="background-color:#15aeda;"></li>
+                            <li class="tool-item" title="Sky" data-color="#a5def8" style="background-color:#a5def8;">
+                            </li>
+                            <li class="tool-item" title="Antique Sapphire" data-color="#0f77c0"
+                                style="background-color:#0f77c0;"></li>
+                            <li class="tool-item" title="Heather Navy" data-color="#3469b7"
+                                style="background-color:#3469b7;"></li>
+                            <li class="tool-item" title="Cherry Red" data-color="#c50404"
+                                style="background-color:#c50404;"></li>
+                        </ul>
+                    </li>
+
+                    <li class="sm_menu_btm"><a href="javascript:void(0)" class="menu-toggle"><i
+                                class="material-icons">text_fields</i><span>Text Editor</span></a>
+
+                        <ul class="ml-menu tool-set">
+                            <li class="tool-item" title="Add Text" onclick="addText()">
+                                <i class="material-icons">text_fields</i>
+                            </li>
+                            <li class="tool-item" title="location 3" onclick="addTextbox()">
+                                <i class="material-icons">text_fields</i>
+                            </li>
+                            <li class="tool-item" title="Make Bold" onclick="toggleBold()">
+                                <i class="material-icons">format_bold</i>
+                            </li>
+                            <li class="tool-item" title="Make Italic" onclick="toggleItalic()">
+                                <i class="material-icons">format_italic</i>
+                            </li>
+                            <li class="tool-item" title="Do Underline" onclick="toggleUnderline()">
+                                <i class="material-icons">format_underlined</i>
+                            </li>
+                            <li class="tool-item" title="Left Align" onclick="setTextAlign('left')">
+                                <i class="material-icons">format_align_left</i>
+                            </li>
+                            <li class="tool-item" title="Right Align" onclick="setTextAlign('right')">
+                                <i class="material-icons">format_align_right</i>
+                            </li>
+                            <li class="tool-item" title="Center Align" onclick="setTextAlign('center')">
+                                <i class="material-icons">format_align_center</i>
+                            </li>
+                            <li class="tool-item" title="Justify Text" onclick="setTextAlign('justify')">
+                                <i class="material-icons">format_align_justify</i>
+                            </li>
+                            <li class="tool-item" title="location 3">
+
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons" style="font-size: 24px;">font_download</i>
+                                <div class="inline-item">
+                                    <select id="font-selectin">
+                                        <option value="arial">Arial</option>
+                                        <option value="helvetica">Helvetica</option>
+                                        <option value="Calibri" default="English" selected>Calibri</option>
+                                        <option value="verdana">Verdana</option>
+                                        <option value="courier">Courier</option>
+                                        <option value="comic sans ms">Comic Sans MS</option>
+                                        <option value="impact">Impact</option>
+                                        <option value="Old English Text MT">Old English</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_text</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-color-selector" onchange="fontColorChange()" />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_fill</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-bg-color-selector" onchange="fontBgColorChange()" />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">border_color</i>
+                                <div class="inline-item-color">
+                                    <input type='text' id="font-border-width" style="width: 40px;text-align: center;"
+                                        value="0" onchange="fontBorderColorChange()" />
+                                    <input type='color' id="font-border-color-selector" style="width: 50px;"
+                                        onchange="fontBorderColorChange()" />
+                                </div>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <li><a href="#" title="Group Selected Items" onclick="groupObjects()"><i
+                                class="material-icons">format_shapes</i><span>Group</span></a>
+                    </li>
+
+                    <li><a href="#" title="Un-Group Selected Items" onclick="unGroupObjects()">
+                            <i class="material-icons">border_clear</i><span>Un Group</span></a>
+                    </li>
+
+                    <li>
+                        <a href="javascript:togglelockMovement();" title="Lock Item"><i
+                                class="material-icons">lock</i><span>Lock</span></a>
+                    </li>
+
+                    <li><a href="javascript:void(0);" title="Formater"> <i
+                                class="material-icons">format_paint</i><span>Formater</span></a></li>
+
+                    <li class="sm_menu_btm"><a href="javascript:void(0);" class="menu-toggle" title="Rotate"><i
+                                class="material-icons" style="transform: rotate(-28deg);">share</i>
+                            <span>Color</span></a>
+                        <ul class="ml-menu tool-set">
+                            <li class="tool-item full-width " title="location 3">
+                                <div class="control-container">
+                                    <input type='text' id="object-angle" style="max-width: 50px;" value="0" />
+                                    <button class="btn btn-sm btn-round" onclick="changeAngle(1)">
+                                        <i class="material-icons">rotate_90_degrees_ccw</i>
+                                    </button>
+                                    <button class="btn btn-sm btn-round" onclick="changeAngle(2)">
+                                        <i class="material-icons zmdi-hc-flip-horizontal">rotate_90_degrees_ccw</i>
+                                    </button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="sm_menu_btm">
+                        <a href="javascript:void(0);" title="Opacity"> <i
+                                class="material-icons">opacity</i><span>Opacity</span></a>
+                        <ul class="ml-menu tool-set">
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="sm_menu_btm"><a href="javascript:void(0)" class="menu-toggle"><i
+                                class="material-icons">gesture</i><span>Free Drawing</span></a>
+
+                        <ul class="ml-menu tool-set">
+                            <li class="tool-item full-width " title="location 3">
+                                Enter Drawing Mode
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons" style="font-size: 24px;">font_download</i>
+                                <div class="inline-item">
+                                    <select id="drawing-mode-selector">
+                                        <option>Pencil</option>
+                                        <option>Circle</option>
+                                        <option>Spray</option>
+                                        <option>Pattern</option>
+                                        <option>hline</option>
+                                        <option>vline</option>
+                                        <option>square</option>
+                                        <option>diamond</option>
+                                        <option>texture</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_text</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-color-selector" onchange="fontColorChange()" />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_fill</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-bg-color-selector" onchange="fontBgColorChange()" />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li>
+                        </ul>
+
+                    </li>
+
+                    <li><input type='text' id="color-selector" class="color-selector" /> </li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="rightsidebar" class="right-sidebar">
+            <ul class="nav nav-tabs">
+                <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#setting">Setting</a></li>
+                <li class="nav-item"><a class="nav-link" data-toggle="tab" href="#activity">Activity</a></li>
+            </ul>
+            <div class="tab-content slim_scroll">
+                <div class="tab-pane slideRight active" id="setting">
+                    <div class="card">
+                        <div class="header">
+                            <h2><strong>Colors</strong> Skins</h2>
+                        </div>
+                        <div class="body">
+                            <ul class="choose-skin list-unstyled m-b-0">
+                                <li data-theme="black" class="active">
+                                    <div class="black"></div>
+                                </li>
+                                <li data-theme="purple">
+                                    <div class="purple"></div>
+                                </li>
+                                <li data-theme="blue">
+                                    <div class="blue"></div>
+                                </li>
+                                <li data-theme="cyan">
+                                    <div class="cyan"></div>
+                                </li>
+                                <li data-theme="green">
+                                    <div class="green"></div>
+                                </li>
+                                <li data-theme="orange">
+                                    <div class="orange"></div>
+                                </li>
+                                <li data-theme="blush">
+                                    <div class="blush"></div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="header">
+                            <h2><strong>Left</strong> Menu</h2>
+                        </div>
+                        <div class="body theme-light-dark">
+                            <button class="t-dark btn btn-primary btn-round btn-block">Dark</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane slideLeft" id="activity">
+                    <div class="card activities">
+                        <div class="header">
+                            <h2><strong>Recent</strong> Activity Feed</h2>
+                        </div>
+                        <div class="body">
+                            <div class="streamline b-accent">
+                                <div class="sl-item">
+                                    <div class="sl-content">
+                                        <div class="text-muted">Just now</div>
+                                        <p>Finished task <a href="" class="text-info">#features 4</a>.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-info">
+                                    <div class="sl-content">
+                                        <div class="text-muted">10:30</div>
+                                        <p><a href="">@Jessi</a> retwit your post</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-primary">
+                                    <div class="sl-content">
+                                        <div class="text-muted">12:30</div>
+                                        <p>Call to customer <a href="" class="text-info">Jacob</a> and discuss the
+                                            detail.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-warning">
+                                    <div class="sl-content">
+                                        <div class="text-muted">1 days ago</div>
+                                        <p><a href="" class="text-info">Jessi</a> commented your post.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-primary">
+                                    <div class="sl-content">
+                                        <div class="text-muted">2 days ago</div>
+                                        <p>Call to customer <a href="" class="text-info">Jacob</a> and discuss the
+                                            detail.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-primary">
+                                    <div class="sl-content">
+                                        <div class="text-muted">3 days ago</div>
+                                        <p>Call to customer <a href="" class="text-info">Jacob</a> and discuss the
+                                            detail.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-warning">
+                                    <div class="sl-content">
+                                        <div class="text-muted">4 Week ago</div>
+                                        <p><a href="" class="text-info">Jessi</a> commented your post.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-warning">
+                                    <div class="sl-content">
+                                        <div class="text-muted">5 days ago</div>
+                                        <p><a href="" class="text-info">Jessi</a> commented your post.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-primary">
+                                    <div class="sl-content">
+                                        <div class="text-muted">5 Week ago</div>
+                                        <p>Call to customer <a href="" class="text-info">Jacob</a> and discuss the
+                                            detail.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-primary">
+                                    <div class="sl-content">
+                                        <div class="text-muted">3 Week ago</div>
+                                        <p>Call to customer <a href="" class="text-info">Jacob</a> and discuss the
+                                            detail.</p>
+                                    </div>
+                                </div>
+                                <div class="sl-item b-warning">
+                                    <div class="sl-content">
+                                        <div class="text-muted">1 Month ago</div>
+                                        <p><a href="" class="text-info">Jessi</a> commented your post.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- <div id="rightsidebar2" class="sidebar" style="float:right!important;left:unset;right: 0px;">
+            <div class="menu">
+                <ul class="list">
+                    <li class="header">MAIN</li>
+                    <li> <a href="index.html"><i class="zmdi zmdi-home"></i><span>Dashboard</span></a></li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-apps"></i><span>App</span>
+                            <span class="badge badge-success float-right">7</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="mail-inbox.html">Inbox</a></li>
+                            <li><a href="chat.html">Chat</a></li>
+                            <li><a href="events.html">Calendar</a></li>
+                            <li><a href="file-dashboard.html">File Manager</a></li>
+                            <li><a href="contact.html">Contact list</a></li>
+                            <li><a href="blog-dashboard.html">Blog</a></li>
+                            <li><a href="app-ticket.html">Support Ticket</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i class="zmdi zmdi-swap-alt"></i><span>UI
+                                Elements</span> <span class="badge badge-default float-right">15</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="ui_kit.html">UI KIT</a></li>
+                            <li><a href="alerts.html">Alerts</a></li>
+                            <li><a href="collapse.html">Collapse</a></li>
+                            <li><a href="colors.html">Colors</a></li>
+                            <li><a href="dialogs.html">Dialogs</a></li>
+                            <li><a href="icons.html">Icons</a></li>
+                            <li><a href="list-group.html">List Group</a></li>
+                            <li><a href="media-object.html">Media Object</a></li>
+                            <li><a href="modals.html">Modals</a></li>
+                            <li><a href="notifications.html">Notifications</a></li>
+                            <li><a href="progressbars.html">Progress Bars</a></li>
+                            <li><a href="range-sliders.html">Range Sliders</a></li>
+                            <li><a href="sortable-nestable.html">Sortable & Nestable</a></li>
+                            <li><a href="tabs.html">Tabs</a></li>
+                            <li><a href="waves.html">Waves</a></li>
+                        </ul>
+                    </li>
+                    <li class="header">FORMS, CHARTS, TABLES</li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-assignment"></i><span>Forms</span> <span
+                                class="badge badge-warning float-right">9</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="basic-form-elements.html">Basic Elements</a></li>
+                            <li><a href="advanced-form-elements.html">Advanced Elements</a></li>
+                            <li><a href="form-examples.html">Form Examples</a></li>
+                            <li><a href="form-validation.html">Form Validation</a></li>
+                            <li><a href="form-wizard.html">Form Wizard</a></li>
+                            <li><a href="form-editors.html">Editors</a></li>
+                            <li><a href="form-upload.html">File Upload</a></li>
+                            <li><a href="form-img-cropper.html">Image Cropper</a></li>
+                            <li><a href="form-summernote.html">Summernote</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-grid"></i><span>Tables</span> <span
+                                class="badge badge-info float-right">6</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="normal-tables.html">Normal Tables</a></li>
+                            <li><a href="jquery-datatable.html">Jquery Datatables</a></li>
+                            <li><a href="editable-table.html">Editable Tables</a></li>
+
+                            <li><a href="table-color.html">Tables Color</a></li>
+                            <li><a href="table-filter.html">Tables Filter</a></li>
+                        </ul>
+                    </li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-chart"></i><span>Charts</span> <span
+                                class="badge badge-default float-right">6</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="morris.html">Morris</a></li>
+                            <li><a href="flot.html">Flot</a></li>
+                            <li><a href="chartjs.html">ChartJS</a></li>
+                            <li><a href="sparkline.html">Sparkline</a></li>
+                            <li><a href="jquery-knob.html">Jquery Knob</a></li>
+                            <li><a href="chart-e.html">E Chart</a></li>
+                        </ul>
+                    </li>
+                    <li class="header">EXTRA COMPONENTS</li>
+                    <li><a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-delicious"></i><span>Widgets</span> <span
+                                class="badge badge-default float-right">3</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="widgets-app.html">Apps Widgetse</a></li>
+                            <li><a href="widgets-data.html">Data Widgetse</a></li>
+                            <li><a href="widgets-chart.html">Chart Widgetse</a></li>
+                        </ul>
+                    </li>
+                    <li class="sm_menu_btm"> <a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-lock"></i><span>Authentication</span> <span
+                                class="badge badge-default float-right">9</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="sign-in.html">Sign In</a></li>
+                            <li><a href="sign-up.html">Sign Up</a></li>
+                            <li><a href="forgot-password.html">Forgot Password</a></li>
+                            <li><a href="404.html">Page 404</a></li>
+                            <li><a href="403.html">Page 403</a></li>
+                            <li><a href="500.html">Page 500</a></li>
+                            <li><a href="503.html">Page 503</a></li>
+                            <li><a href="page-offline.html">Page Offline</a></li>
+                            <li><a href="locked.html">Locked Screen</a></li>
+                        </ul>
+                    </li>
+                    <li class="sm_menu_btm"> <a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-copy"></i><span>Sample Pages</span> <span
+                                class="badge badge-primary float-right">12</span></a>
+                        <ul class="ml-menu">
+                            <li class="acctive"><a href="blank.html">Blank Page</a></li>
+                            <li><a href="teams-board.html">Teams Board</a></li>
+                            <li><a href="projects.html">Projects List</a></li>
+                            <li><a href="image-gallery.html">Image Gallery</a></li>
+                            <li><a href="profile.html">Profile</a></li>
+                            <li><a href="timeline.html">Timeline</a></li>
+                            <li><a href="horizontal-timeline.html">Horizontal Timeline</a></li>
+                            <li><a href="pricing.html">Pricing</a></li>
+                            <li><a href="invoices.html">Invoices</a></li>
+                            <li><a href="faqs.html">FAQs</a></li>
+                            <li><a href="search-results.html">Search Results</a></li>
+                            <li><a href="helper-class.html">Helper Classes</a></li>
+                        </ul>
+                    </li>
+                    <li class="sm_menu_btm"> <a href="javascript:void(0);" class="menu-toggle"><i
+                                class="zmdi zmdi-map"></i><span>Maps</span> <span
+                                class="badge badge-default float-right">3</span></a>
+                        <ul class="ml-menu">
+                            <li><a href="google.html">Google Map</a></li>
+                            <li><a href="yandex.html">YandexMap</a></li>
+                            <li><a href="jvectormap.html">jVectorMap</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div> -->
+
+    </aside>
+
+    <!-- Main Content -->
+    <section class="content">
+        <div class="body">
+            <div class="header-bar">
+
+                <ul class="action-bar displaynone">
+
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 1">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 2">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 1">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 2">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 1">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 2">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 1">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 2">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 1">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 2">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                    <li class="action-caption" title="location 3">
+                        <i class="zmdi zmdi-palette"></i>
+                    </li>
+                </ul>
+
+            </div>
+            <div class="action-panel">
+                <div class="canvas-wrapper" align="center">
+                    <canvas id="pro-canvas" width="950" height="625" background-color="red"></canvas>
+                </div> 
+            </div>
+        </div>
+        <div class="footer-bar">
+            <ul class="action-bar displaynone">
+                <li class="action-caption" title="Zoom In" id="zoom-in">
+                    <i class="material-icons">zoom_in</i>
+                </li>
+                <li class="action-caption" title="Zoom Reset" id="zoom-reset">
+                    <i class="material-icons">search</i>
+                </li>
+                <li class="action-caption" title="Zoom Out" id="zoom-out">
+                    <i class="material-icons">zoom_out</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">format_bold</i>
+                </li>
+                <li class="action-caption" title="location 1">
+                    <i class="material-icons">format_italic</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">format_underlined</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">format_align_left</i>
+                </li>
+                <li class="action-caption" title="location 1">
+                    <i class="material-icons">format_align_right</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">format_align_center</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">format_align_justify</i>
+                </li>
+                <li class="action-caption" title="location 1">
+                    <i class="material-icons">border_clear</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">border_all</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">delete</i>
+                </li>
+                <li class="action-caption" title="location 1">
+                    <i class="material-icons">format_color_text</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">format_color_fill</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">text_fields</i>
+                </li>
+                <li class="action-caption" title="location 1">
+                    <i class="material-icons">opacity</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">content_copy</i>
+                </li>
+                <li class="action-caption" title="location 2">
+                    <i class="material-icons">content_paste</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">3d_rotation</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">save</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">undo</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">redo</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">gesture</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">flip_to_back</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">flip_to_front</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">grade</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">font_download</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">select_all</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">border_color</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">format_paint</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">insert_photo</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">flip</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">local_printshop</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">check</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">close</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">refresh</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">all_inclusive</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">gradient</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">texture</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">rotate_90_degrees_ccw</i>
+                </li>
+
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">rotate_90_degrees_ccw</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">photo_filter</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">open_in_new</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">fiber_new</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">add_a_photo</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">local_activity</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">do_not_disturb</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">ondemand_video</i>
+                </li>
+                <li class="action-caption" title="location 3">
+                    <i class="material-icons">add_a_photo</i>
+                </li>
+
+
+            </ul>
+        </div>
+    </section>
+
+    <!-- Jquery Core Js -->
+
+
+    <script src="assets/vendor/jquery/jquery-v3.3.1.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/jquery-slimscroll/jquery.slimscroll.js"></script>
+    <script src="assets/vendor/bootstrap-notify/bootstrap-notify.min.js"></script>   
+    <script src="assets/vendor/fullscreen/screenfull.js"></script>
+    <script src="assets/vendor/node-waves/waves.js"></script>
+    <script src="assets/vendor/spectrum/spectrum.min.js"></script>
+    <script src="assets/vendor/fabric/fabric.js"></script>
+    <script src="assets/vendor/fabric/fabric-undo-redo.js"></script>
+    <!-- <script src="assets/vendor/dropzone/dropzone.min.js"></script>  -->
+    <script src="assets/js/admin.js"></script>
+    <script src="assets/js/fullscreen.js"></script>
+    <script src="assets/js/utility.js"></script>
+    <script src="assets/js/fabric-wrapper.js"></script>
+    <script src="assets/js/design.js"></script>
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            changeBoundBox();
+            bindProductSelection();
+            changeColor();
+            DesignProUtility.CreateColorPalet();
+            loadPatternImages('./design-artifacts/patterns/');
+            loadShapeImages('./design-artifacts/shapes/');
+
+
+            $("#upload-image").on('change', function (e) {			
+                    var reader = new FileReader();
+                    reader.onload = function (event) { 
+                        var imgObj = new Image();
+                        imgObj.src = event.target.result;
+                        imgObj.onload = function () {			
+                            var image = new fabric.Image(imgObj);
+                            image.set({
+                                originX:'left',
+                                originY:'top'
+                            });
+                            canvas.add(image);
+                            canvas.renderAll();			 
+                        }			
+                    }
+                    reader.readAsDataURL(e.target.files[0]);
+                })
+            })
+
+           //$("#upload-widget").dropzone({ url: "/file/post" });
+
+    </script>
+
+</body>
+
+</html>
