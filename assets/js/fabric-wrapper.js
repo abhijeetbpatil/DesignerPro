@@ -493,7 +493,7 @@ function addPatternImage(img) {
 
     if(canvas.getActiveObject())
     {
-        //setPatternImage(imgPath);
+        setPatternImage(imgPath);
     }
     else
     {
@@ -501,27 +501,19 @@ function addPatternImage(img) {
     }
 }
 
-function setPatternImage(imgPath) {
-    fabric.Image.fromURL(imgPath, function (img) {
-        // setActiveProperty('fill', new fabric.Pattern({
-        //     source: img,
-        //     repeat: 'repeat'
-        // }));
 
-        // var patternSourceCanvas = new fabric.StaticCanvas();
-        // patternSourceCanvas.add(img);
-        // patternSourceCanvas.setBackgroundColor('transpert', patternSourceCanvas.renderAll.bind(patternSourceCanvas));
-        // var pattern = new fabric.Pattern({
-        //     source: function () {
-        //         return patternSourceCanvas.getElement();
-        //     },
-        //     repeat: 'repeat'
-        // })
-        // setActiveProperty('fill', pattern);
-        
-    })
+function setPatternImage(imgPath) {    
+
+    fabric.util.loadImage(imgPath, function(img) {
+        //img.scaleToWidth(100);
+        canvas.getActiveObject().set('fill', new fabric.Pattern({
+          source: img,
+          repeat: 'repeat'
+        }));        
+        canvas.renderAll();
+    });
 }
-
+ 
 function addResizeFilter() {
     setActiveStyle('resizeFilter', new fabric.Image.filters.Resize());
     canvas.requestRenderAll();
@@ -977,6 +969,18 @@ function gradientify() {
         ]
     }));
     canvas.renderAll();
+}
+
+function rasterize(multiplier) {
+    return canvas.toDataURL({ multiplier: multiplier, format: 'png' });     
+}
+
+function rasterizeSVG(multiplier) {
+    return canvas.toSVG();
+}
+
+function rasterizeJSON() {
+    return JSON.stringify(canvas);
 }
 
 function confirmClear() {

@@ -1,0 +1,1676 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>ShivSwaroop</title>
+    <!-- Always force latest IE rendering engine (even in intranet) & Chrome Frame -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="Content-type" content="text/html; charset=utf-8">
+    <meta name="author" content="">
+    <!-- Le styles -->
+    <link href="css/bootplus.css" rel="stylesheet" type="text/css" />
+    <style type="text/css">
+        body
+        {
+            padding-top: 60px;
+            padding-bottom: 40px;
+        }
+        .hero-unit
+        {
+            padding: 60px;
+        }
+        @media (max-width: 980px)
+        {
+            /* Enable use of floated navbar text */
+            .navbar-text.pull-right
+            {
+                float: none;
+                padding-left: 5px;
+                padding-right: 5px;
+            }
+        }
+    </style>
+    <link href="css/bootplus-responsive.css" rel="stylesheet" type="text/css" />
+    <link href="css/spectrum.css" rel="stylesheet" type="text/css" />
+    <link href="css/chosen.css" rel="stylesheet" type="text/css" />   
+    <link href="css/custom.css" rel="stylesheet" type="text/css" />
+    
+    <script src="js/fabric.js" type="text/javascript"></script>
+    <!-- HTML5 shim, for IE6-8 support of HTML5 elements -->
+    <!--[if lt IE 9]>
+      <script src="../assets/js/html5shiv.js"></script>
+    <![endif]-->
+    <script src="js/jquery-1.9.1.min.js" type="text/javascript"></script>
+    <script src="js/jquery-ui.js" type="text/javascript"></script>
+    <script src="js/browser_selector.min.js" type="text/javascript"></script>
+    <script src="js/bootstrap.js" type="text/javascript"></script>
+    <script src="js/spectrum.js" type="text/javascript"></script>
+    <script src="js/chosen.jquery.js" type="text/javascript"></script>
+    <script src="js/custom.js" type="text/javascript"></script>    
+    <script src="js/jquery.hotkeys.js" type="text/javascript"></script>
+</head>
+<body>
+    <div class="navbar navbar-inverse navbar-fixed-top">
+        <div class="navbar-inner">
+            <div class="container-fluid">
+                <button type="button" class="btn btn-navbar" data-toggle="collapse" data-target=".nav-collapse">
+                    <span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar">
+                    </span>
+                </button>
+                <a class="brand" href="index.html">ShivSwaroop</a>
+                <div class="nav-collapse collapse">
+                    <p class="navbar-text pull-right">
+                        <select data-placeholder="Search..." class="form-control" id="search-names" multiple="">
+                        </select>
+                        <button type="button" class="btn push" id="marathi" title="Marathi">
+                            <span class="m-text">म</span></button>
+                        <button type="button" class="btn push" id="english" title="English">
+                            E</button>
+                        <button type="button" class="btn showadd" id="showadd" title="Add Entry">
+                            Add Entry</button>
+                    </p>
+                    <form id="post-entry" method="post">
+                    <ul id="addEntry">
+                        <li>
+                            <label class="head-lbl">
+                                Add New Entry</label>
+                            <a href="#" class="close-add" id="close-add">X</a> </li>
+                        <li style="padding-top: 12px;">
+                            <div class="control-group">
+                                <label for="englishText">
+                                    Name in English:</label>
+                                <input type="text" id="englishText" class="bold-text" />
+                            </div>
+                        </li>
+                        <li>
+                            <div class="control-group">
+                                <label for="marathiText">
+                                    Name in Marathi:</label>
+                                <input type="text" id="marathiText" class="marathi-text bold-text" /></div>
+                        </li>
+                        <li class="btn-add">
+                            <button type="button" class="btn btn-info addName" id="addName">
+                                <p>
+                                    Add</p>
+                            </button>
+                            <p id="info">
+                            </p>
+                        </li>
+                    </ul>
+                    </form>
+                    <ul class="nav">
+                        <li class="active"><a href="canvas.html">Canvas Oprations</a></li>
+                        <li><a href="addedit.html">Data Entry</a></li>
+                        <li><a href="upload.html">Upload Data</a></li>
+                    </ul>
+                </div>
+                <!--/.nav-collapse -->
+            </div>
+        </div>
+    </div>
+    <div class="container-fluid">
+        <div class="row-fluid">
+            <div class="span1" id="left-controls">
+                <div class="left-panel follow-scroll">
+                    <div id="commands">
+                        <ul class="object-controls">
+                            <li style="cursor: move; text-align: center; padding-left: 4px;">
+                                <img src="IconImages/45.png" /></li>                           
+                            <li>
+                                <button type="button" class="btn rect" title="Add Shape">
+                                    <img src="IconImages/43.png" />
+                                </button>
+                                <ul>
+                                    <li>
+                                        <button type="button" class="btn rect" title="Add Rectangle">
+                                            <img src="IconImages/1.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn circle" title="Add Circle">
+                                            <img src="IconImages/2.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn triangle" title="Add Triangle">
+                                            <img src="IconImages/3.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn line" title="Add Line">
+                                            <img src="IconImages/4.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn polygon" title="Add Ploygon">
+                                            <img src="IconImages/5.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button type="button" class="btn heart" title="Add Heart">
+                                            <img src="IconImages/72.png" />
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button class="btn" title="Add Image">
+                                    <img src="IconImages/6.png" />
+                                </button>
+                                <ul>
+                                    <li>
+                                        <button class="btn image" title="Add Image" id="image" onclick="$('#image-setup').modal('show');">
+                                            <img src="IconImages/54.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn image" title="Add background image" id="background-image" onclick="$('#background-setup').modal('show');">
+                                            <img src="IconImages/55.png" />
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button class="btn" id="add-text" title="Add Text">
+                                    <img src="IconImages/7.png" />
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn clone-me" id="clone-object" title="Copy-Paste selected object">
+                                    <img src="IconImages/8.png" />
+                                </button>
+                            </li>
+                            <li style="display:none">
+                                <button class="btn" title="Lock/Unlock horizontal movement">
+                                    <img src="IconImages/44.png" />
+                                </button>
+                                <ul>
+                                    <li>
+                                        <button class="btn" id="lock-horizontally" title="Lock/Unlock horizontal movement">
+                                            <img src="IconImages/9.1.png" />
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn" id="lock-vertically" title="Lock/Unlock vertical movement">
+                                            <img src="IconImages/10.1.png" />
+                                        </button>
+                                    </li>
+                                    <li class="hidedata">
+                                        <button class="btn" id="lock-scaling-x" title="Lock/Unlock horizontal scaling">
+                                            Lock horizontal scaling</button>
+                                    </li>
+                                    <li class="hidedata">
+                                        <button class="btn" id="lock-scaling-y" title="Lock/Unlock vertical scaling">
+                                            Lock vertical scaling</button>
+                                    </li>
+                                    <li>
+                                        <button class="btn" id="lock-rotation" title="Lock/Unlock rotation">
+                                            <img src="IconImages/11.1.png" />
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button id="send-backwards1" class="btn hidedata">
+                                    Send backwards</button>
+                            </li>
+                            <li>
+                                <button id="bring-forward1" class="btn hidedata">
+                                    Bring forwards</button>
+                            </li>
+                            <li>
+                                <button class="btn" title="Save Objects">
+                                    <img src="IconImages/14.png" />
+                                </button>
+                                <ul class="save-image">
+                                    <li>
+                                        <button class="btn save-data" title="A4 Size Page" data-key="1">
+                                            <p>
+                                                A4</p>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn save-data" title="A3 Size Page" data-key="2">
+                                            <p>
+                                                A3</p>
+                                        </button>
+                                    </li>
+                                </ul>
+                                <ul class="save-image" style="display: none!important">
+                                    <li>
+                                        <button class="btn">
+                                            <p>
+                                                PNG</p>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn" id="rasterize-svg" title="Save As SVG">
+                                            <p>
+                                                SVG</p>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn" id="rasterize-json" title="Save As JSON">
+                                            <p>
+                                                JSON</p>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button class="btn" title="Preset Styles">
+                                    <img src="IconImages/60.png" />
+                                </button>
+                                <ul class="color-preset">
+                                    <li><a class="set" data-color="#00b050" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#c00000" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#ff0000" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#ffc000" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#ffff00" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#92d050" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#00b0f0" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#0070c0" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#002060" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#7030a0" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#ff00ff" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#99ff33" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#5f5f5f" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#00ffff" data-border="#ffffff"></a></li>
+                                    <li><a class="set" data-color="#996600" data-border="#ffffff"></a></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button id="shadowify" class="btn" title="Shadowify" d="true">
+                                    <img src="IconImages/18.png" />
+                                </button>
+                                <div id="shadow-control" style="display: none">
+                                    <a href="javascript:void(0)" class="close">x</a>
+                                    <div class="control-group">
+                                        <label for="shadow-color">
+                                            Color:</label>
+                                        <input type="text" class="color" value="#333333" id="shadow-color">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="shadow-blur">
+                                            Blur:</label>
+                                        <input type="range" value="5" min="0" max="100" id="shadow-blur">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="shadow-offset-x">
+                                            Offset X:</label>
+                                        <input type="range" value="5" min="0" max="100" id="shadow-offset-x">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="shadow-offset-y">
+                                            Offset Y:</label>
+                                        <input type="range" value="0" min="0" max="100" id="shadow-offset-y">
+                                    </div>
+                                    <a href="#" class="remove-shadow">Remove Shadow</a>
+                                </div>
+                            </li>
+                            <li>
+                                <button class="btn">
+                                    <img src="IconImages/61.png" /></button>
+                                	<ul class="plate">
+                                    <li>
+                                        <button class="btn draw-plate" title="Plate 1" plate-type="1">
+                                            <p>
+                                                P1</p>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn draw-plate" title="Plate 2" plate-type="2">
+                                            <p>
+                                                P2</p>
+                                        </button>
+                                    </li>
+                                    <li>
+                                        <button class="btn draw-plate" title="Plate 3" plate-type="3">
+                                            <p>
+                                                P3</p>
+                                        </button>
+                                    </li>
+                                </ul>
+                            </li> 
+                            <li>
+                                <button class="btn" title="Create Mirror Object" id="mirror-object-create">
+                                    <img src="IconImages/76.png" />
+                                </button>
+                            </li>                           
+                            <li>
+                                <button class="btn" title="Patternify Text" id="Patternify">
+                                    <img src="IconImages/71.png" />
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn" title="Grid Guideline" id="grid-guide">
+                                    <img src="IconImages/70.png" />
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn" title="Get Uploaded Image Collection" id="uploaded-images" onclick="$('#uploaded-image-setup').modal('show');">
+                                    <img src="IconImages/74.png" />
+                                </button>
+                            </li>
+                            <li>
+                                <button class="btn" title="Add Image to canvas" id="upload-data" >
+                                   <img src="IconImages/75.png" />
+                                </button>
+                                <div id="file-drop-region">                                
+                                <div id="dropzone-box">
+	                                <a href="javascript:void(0)" id="close-drop-reg" class="close">x</a>
+                                	<input type="file" id="upload-image1" >
+                                </div>
+                                </div>
+                            </li>
+                            	
+                            <li> <button class="btn clone-style">Copy Style</button> 
+                                <ul class="save-image">
+                                    <li><button class="btn get-set-styles" title="Get the style" data-key="1"><p>Get</p></button></li>
+                                    <li><button class="btn get-set-styles" title="Set the style" data-key="2"><p>Set</p></button></li>
+                                </ul>
+                            </li>
+                            <li>
+                                <button class="btn" title="Browse saved objects" style="display: none">
+                                    <img src="IconImages/69.png" />
+                                </button>
+                                <ul class="plate" id="plate-collection">
+                                </ul>
+                            </li>
+                            <li>
+                                <button id="drawing-mode" class="btn">
+                                    Drawing mode</button>
+                                <div style="display: none;" id="drawing-mode-options">
+                                    <div class="control-group">
+                                        <label for="drawing-mode-selector">
+                                            Mode:</label>
+                                        <select id="drawing-mode-selector">
+                                            <option>Pencil</option>
+                                            <option>Circle</option>
+                                            <option>Spray</option>
+                                            <option>Pattern</option>
+                                            <option>hline</option>
+                                            <option>vline</option>
+                                            <option>square</option>
+                                            <option>diamond</option>
+                                            <option>texture</option>
+                                        </select>
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="drawing-line-width">
+                                            Line width:</label>
+                                        <input type="range" value="30" min="0" max="150" id="drawing-line-width">
+                                    </div>
+                                    <div class="control-group">
+                                        <label for="drawing-color">
+                                            Line color:</label>
+                                        <input type="text" class="color" value="#005E7A" id="drawing-color"></div>
+                                    <div class="control-group">
+                                        <label for="drawing-shadow-width">
+                                            Line shadow width:</label>
+                                        <input type="range" value="0" min="0" max="50" id="drawing-shadow-width">
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="span11" id="canvas-control" style="margin-left: 0px!important;">
+                <div id="text-wrapper">
+                    <ul class="text-controls">
+                        <li>
+                            <button type="button" class="btn" id="text-cmd-bold" title="Bold">
+                                <img src="IconImages/23.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-cmd-italic" title="Italic">
+                                <img src="IconImages/24.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-cmd-underline" title="Underline">
+                                <img src="IconImages/25.png" />
+                            </button>
+                            <button type="button" class="btn" style="display: none" id="text-cmd-linethrough"
+                                title="Linethrough">
+                                <img src="IconImages/26.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-cmd-overline" title="Overline">
+                                <img src="IconImages/27.png" /></button>
+                            <button id="gradientify" class="btn" title="Gradientify">
+                                <img src="IconImages/46.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-cmd-shadow" style="display: none" title="Shadow">
+                                <img src="IconImages/28.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-left" title="Text Align Left" value="left">
+                                <img src="IconImages/29.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-center" title="Text Align Center" value="center">
+                                <img src="IconImages/30.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-justify" title="Text Align Justify" value="justify">
+                                <img src="IconImages/31.png" />
+                            </button>
+                            <button type="button" class="btn" id="text-right" title="Text Align Right" value="right">
+                                <img src="IconImages/32.png" />
+                            </button>
+                            <button class="btn" id="add-to-group" title="Group selected objects">
+                                <img src="IconImages/49.png" />
+                            </button>
+                            <button class="btn" id="un-group-elemets" title="Un-group selected objects">
+                                <img src="IconImages/48.png" />
+                            </button>
+                            <button id="send-backwards" class="btn" title="Send to back">
+                                <img src="IconImages/12.png" /></button>
+                            <button id="bring-forward" class="btn" title="Bring to front">
+                                <img src="IconImages/13.png" />
+                            </button>
+                            <button id="clip" class="btn">
+                                <img src="IconImages/19.png" />
+                            </button>
+                            <button type="button" class="btn" id="redo-action" title="Undo">
+                                <img src="IconImages/21.png" />
+                            </button>
+                            <button type="button" class="btn" id="undo-action" title="Redo">
+                                <img src="IconImages/20.png" />
+                            </button>
+                            <button class="btn btn-danger " id="remove-selected" title="Delete selected object">
+                                <img src="IconImages/16.png" />
+                            </button>
+                            <button class="btn btn-danger clear-canvas" title="Clear Canvas">
+                                <img src="IconImages/15.png" />
+                            </button>
+                            <button id="btnZoomIn" title="Zoom In">
+                                <img src="IconImages/56.png" /></button>
+                            <button id="btnResetZoom" title="Zoom Reset">
+                                <img src="IconImages/58.png" /></button>
+                            <button id="btnZoomOut" title="Zoom Out">
+                                <img src="IconImages/57.png" /></button>                           
+                        </li>
+                        <li class="angle-reset" title="Set Angle">
+                            <img src="IconImages/73.png" />
+                            <input type="text" value="" id="angle-size" style="width: 35px; margin-bottom: 0px;
+                                min-height: 24px; padding: 2px 2px 0px 2px;">
+                        </li>
+                        <li>
+	                        <button id="canvas-background" class="canvas-background-btn" title="Canvas Background" data-key="false" >OFF</button>
+                        </li>
+                        <li class="text-color-select" style="clear: left">
+                            <img src="IconImages/41.png" />
+                            <input type="text" class="color" id="text-bg-color" />
+                        </li>
+                        <li class="text-color-select" style="padding: 5px;" id="font-size">
+                            <img src="IconImages/59.png" />
+                            <input type="text" value="" id="text-size" style="width: 26px; margin-bottom: 0px;
+                                min-height: 24px;">
+                        </li>
+                        <li class="text-color-select">
+                            <img src="IconImages/36.png" />
+                            <input type="text" class="color" id="text-stroke-color" />
+                        </li>
+                        <li class="text-color-select">
+                            <img src="IconImages/35.png" />
+                            <input type="text" class="color" id="text-lines-bg-color" />
+                        </li>
+                        <li class="text-color-select" style="padding: 5px;">
+                            <img src="IconImages/39.png" />
+                            <input type="text" value="" id="text-stroke-width" style="width: 26px; margin-bottom: 0px;
+                                min-height: 24px;">
+                        </li>
+                        <li class="text-size-select hidedata">
+                            <img src="IconImages/38.png" /><input type="range" value="" min="1" max="120" step="1"
+                                id="text-font-size"></li>
+                        <li class="text-size-select hidedata">
+                            <img src="IconImages/37.png" /><input type="range" value="" min="0" max="10" step="0.1"
+                                id="text-line-height"></li>
+                        <li class="text-content-select">
+                            <img src="IconImages/38.png" />:
+                            <select id="font-family">
+                                <option value="arial" default="English" selected>Arial</option>
+                                <option value="helvetica">Helvetica</option>                               
+                                <option value="Calibri">Calibri</option>
+                                <option value="verdana">Verdana</option>
+                                <option value="courier">Courier</option>
+                                <option value="comic sans ms">Comic Sans MS</option>
+                                <option value="impact">Impact</option>
+                                <option value="Old English Text MT">Old English</option>
+                                <option value="SHREE-DEV-1083" default="Marathi">SHREE 1</option>
+                                <option value="SHREE-DEV-0700">SHREE 2</option>
+                                <option value="SHREE-DEV-1003">SHREE 3</option>                                       
+                                <option value="SHREE-DEV-0700">SHREE 700</option>     
+                                <option value="SHREE-DEV-0701">SHREE 701</option>     
+                                <option value="SHREE-DEV-0702">SHREE 702</option>     
+                                <option value="SHREE-DEV-0703">SHREE 703</option>     
+                                <option value="SHREE-DEV-0704">SHREE 704</option>     
+                                <option value="SHREE-DEV-0705">SHREE 705</option>     
+                                <option value="SHREE-DEV-0706">SHREE 706</option>     
+                                <option value="SHREE-DEV-0707">SHREE 707</option>     
+                                <option value="SHREE-DEV-0708">SHREE 708</option>     
+                                <option value="SHREE-DEV-0709">SHREE 709</option>     
+                                <option value="SHREE-DEV-0710">SHREE 710</option>     
+                                <option value="SHREE-DEV-0711">SHREE 711</option>     
+                                <option value="SHREE-DEV-0712">SHREE 712</option>     
+                                <option value="SHREE-DEV-0713">SHREE 713</option>     
+                                <option value="SHREE-DEV-0714">SHREE 714</option>     
+                                <option value="SHREE-DEV-0715">SHREE 715</option>     
+                                <option value="SHREE-DEV-0717">SHREE 717</option>     
+                                <option value="SHREE-DEV-0718">SHREE 718</option>     
+                                <option value="SHREE-DEV-0723">SHREE 723</option>     
+                                <option value="SHREE-DEV-0724">SHREE 724</option>     
+                                <option value="SHREE-DEV-0725">SHREE 725</option>     
+                                <option value="SHREE-DEV-0726">SHREE 726</option>     
+                                <option value="SHREE-DEV-0727">SHREE 727</option>     
+                                <option value="SHREE-DEV-0728">SHREE 728</option>     
+                                <option value="SHREE-DEV-0729">SHREE 729</option>     
+                                <option value="SHREE-DEV-0730">SHREE 730</option>     
+                                <option value="SHREE-DEV-0731">SHREE 731</option>     
+                                <option value="SHREE-DEV-0732">SHREE 732</option>     
+                                <option value="SHREE-DEV-0733">SHREE 733</option>     
+                                <option value="SHREE-DEV-0734">SHREE 734</option>     
+                                <option value="SHREE-DEV-0735">SHREE 735</option>     
+                                <option value="SHREE-DEV-0736">SHREE 736</option>     
+                                <option value="SHREE-DEV-0737">SHREE 737</option>     
+                                <option value="SHREE-DEV-0738">SHREE 738</option>     
+                                <option value="SHREE-DEV-0739">SHREE 739</option>     
+                                <option value="SHREE-DEV-0740">SHREE 740</option>     
+                                <option value="SHREE-DEV-0741">SHREE 741</option>     
+                                <option value="SHREE-DEV-0742">SHREE 742</option>     
+                                <option value="SHREE-DEV-0743">SHREE 743</option>     
+                                <option value="SHREE-DEV-0745">SHREE 745</option>     
+                                <option value="SHREE-DEV-0746">SHREE 746</option>     
+                                <option value="SHREE-DEV-0747">SHREE 747</option>     
+                                <option value="SHREE-DEV-0748">SHREE 748</option>     
+                                <option value="SHREE-DEV-0749">SHREE 749</option>     
+                                <option value="SHREE-DEV-0970">SHREE 970</option>     
+                                <option value="SHREE-DEV-0971">SHREE 971</option>     
+                                <option value="SHREE-DEV-0972">SHREE 972</option>     
+                                <option value="SHREE-DEV-0973">SHREE 973</option>     
+                                <option value="SHREE-DEV-0974">SHREE 974</option>     
+                                <option value="SHREE-DEV-0975">SHREE 975</option>     
+                                <option value="SHREE-DEV-0976">SHREE 976</option>     
+                                <option value="SHREE-DEV-0977">SHREE 977</option>     
+                                <option value="SHREE-DEV-0978">SHREE 978</option>     
+                                <option value="SHREE-DEV-0979">SHREE 979</option>     
+                                <option value="SHREE-DEV-0980">SHREE 980</option>     
+                                <option value="SHREE-DEV-0981">SHREE 981</option>     
+                                <option value="SHREE-DEV-0982">SHREE 982</option>     
+                                <option value="SHREE-DEV-0989">SHREE 989</option>     
+                                <option value="SHREE-DEV-0990">SHREE 990</option>     
+                                <option value="SHREE-DEV-0991">SHREE 991</option>     
+                                <option value="SHREE-DEV-0992">SHREE 992</option>     
+                                <option value="SHREE-DEV-0996">SHREE 996</option>     
+                                <option value="SHREE-DEV-0997">SHREE 997</option>     
+                                <option value="SHREE-DEV-0998">SHREE 998</option>     
+                                <option value="SHREE-DEV-0999">SHREE 999</option>     
+                                <option value="SHREE-DEV-1000">SHREE 1000</option>     
+                                <option value="SHREE-DEV-1001">SHREE 1001</option>     
+                                <option value="SHREE-DEV-1002">SHREE 1002</option>     
+                                <option value="SHREE-DEV-1003">SHREE 1003</option>     
+                                <option value="SHREE-DEV-1005">SHREE 1005</option>     
+                                <option value="SHREE-DEV-1006">SHREE 1006</option>     
+                                <option value="SHREE-DEV-1007">SHREE 1007</option>     
+                                <option value="SHREE-DEV-1008">SHREE 1008</option>     
+                                <option value="SHREE-DEV-1009">SHREE 1009</option>     
+                                <option value="SHREE-DEV-1010">SHREE 1010</option>     
+                                <option value="SHREE-DEV-1011">SHREE 1011</option>     
+                                <option value="SHREE-DEV-1012">SHREE 1012</option>     
+                                <option value="SHREE-DEV-1013">SHREE 1013</option>     
+                                <option value="SHREE-DEV-1014">SHREE 1014</option>     
+                                <option value="SHREE-DEV-1015">SHREE 1015</option>     
+                                <option value="SHREE-DEV-1016">SHREE 1016</option>     
+                                <option value="SHREE-DEV-1017">SHREE 1017</option>     
+                                <option value="SHREE-DEV-1018">SHREE 1018</option>     
+                                <option value="SHREE-DEV-1019">SHREE 1019</option>     
+                                <option value="SHREE-DEV-1020">SHREE 1020</option>     
+                                <option value="SHREE-DEV-1021">SHREE 1021</option>     
+                                <option value="SHREE-DEV-1022">SHREE 1022</option>     
+                                <option value="SHREE-DEV-1023">SHREE 1023</option>     
+                                <option value="SHREE-DEV-1024">SHREE 1024</option>     
+                                <option value="SHREE-DEV-1025">SHREE 1025</option>     
+                                <option value="SHREE-DEV-1026">SHREE 1026</option>     
+                                <option value="SHREE-DEV-1027">SHREE 1027</option>     
+                                <option value="SHREE-DEV-1031">SHREE 1031</option>     
+                                <option value="SHREE-DEV-1032">SHREE 1032</option>     
+                                <option value="SHREE-DEV-1033">SHREE 1033</option>     
+                                <option value="SHREE-DEV-1034">SHREE 1034</option>     
+                                <option value="SHREE-DEV-1036">SHREE 1036</option>     
+                                <option value="SHREE-DEV-1037">SHREE 1037</option>     
+                                <option value="SHREE-DEV-1039">SHREE 1039</option>     
+                                <option value="SHREE-DEV-1040">SHREE 1040</option>     
+                                <option value="SHREE-DEV-1041">SHREE 1041</option>     
+                                <option value="SHREE-DEV-1042">SHREE 1042</option>     
+                                <option value="SHREE-DEV-1043">SHREE 1043</option>     
+                                <option value="SHREE-DEV-1044">SHREE 1044</option>     
+                                <option value="SHREE-DEV-1045">SHREE 1045</option>     
+                                <option value="SHREE-DEV-1046">SHREE 1046</option>     
+                                <option value="SHREE-DEV-1047">SHREE 1047</option>     
+                                <option value="SHREE-DEV-1049">SHREE 1049</option>     
+                                <option value="SHREE-DEV-1050">SHREE 1050</option>     
+                                <option value="SHREE-DEV-1054">SHREE 1054</option>     
+                                <option value="SHREE-DEV-1055">SHREE 1055</option>     
+                                <option value="SHREE-DEV-1056">SHREE 1056</option>     
+                                <option value="SHREE-DEV-1057">SHREE 1057</option>     
+                                <option value="SHREE-DEV-1058">SHREE 1058</option>     
+                                <option value="SHREE-DEV-1062">SHREE 1062</option>     
+                                <option value="SHREE-DEV-1064">SHREE 1064</option>     
+                                <option value="SHREE-DEV-1065">SHREE 1065</option>     
+                                <option value="SHREE-DEV-1066">SHREE 1066</option>     
+                                <option value="SHREE-DEV-1067">SHREE 1067</option>     
+                                <option value="SHREE-DEV-1070">SHREE 1070</option>     
+                                <option value="SHREE-DEV-1073">SHREE 1073</option>     
+                                <option value="SHREE-DEV-1075">SHREE 1075</option>     
+                                <option value="SHREE-DEV-1076">SHREE 1076</option>     
+                                <option value="SHREE-DEV-1077">SHREE 1077</option>     
+                                <option value="SHREE-DEV-1079">SHREE 1079</option>     
+                                <option value="SHREE-DEV-1080">SHREE 1080</option>     
+                                <option value="SHREE-DEV-1081">SHREE 1081</option>     
+                                <option value="SHREE-DEV-1082">SHREE 1082</option>     
+                                <option value="SHREE-DEV-1083">SHREE 1083</option>     
+                                <option value="SHREE-DEV-1084">SHREE 1084</option>     
+                                <option value="SHREE-DEV-1085">SHREE 1085</option>     
+                                <option value="SHREE-DEV-1086">SHREE 1086</option>     
+                                <option value="SHREE-DEV-1087">SHREE 1087</option>     
+                                <option value="SHREE-DEV-1088">SHREE 1088</option>     
+                                <option value="SHREE-DEV-1089">SHREE 1089</option>     
+                                <option value="SHREE-DEV-1096">SHREE 1096</option>     
+                                <option value="SHREE-DEV-1097">SHREE 1097</option>     
+                                <option value="SHREE-DEV-1203">SHREE 1203</option>     
+                                <option value="SHREE-DEV-1204">SHREE 1204</option>     
+                                <option value="SHREE-DEV-1206">SHREE 1206</option>     
+                                <option value="SHREE-DEV-1207">SHREE 1207</option>     
+                                <option value="SHREE-DEV-1208">SHREE 1208</option>     
+                                <option value="SHREE-DEV-1209">SHREE 1209</option>     
+                                <option value="SHREE-DEV-1218">SHREE 1218</option>     
+                                <option value="SHREE-DEV-1224">SHREE 1224</option>     
+                                <option value="SHREE-DEV-1225">SHREE 1225</option>     
+                                <option value="SHREE-DEV-1226">SHREE 1226</option>     
+                                <option value="SHREE-DEV-1227">SHREE 1227</option>     
+                                <option value="SHREE-DEV-1228">SHREE 1228</option>     
+                                <option value="SHREE-DEV-1232">SHREE 1232</option>     
+                                <option value="SHREE-DEV-1233">SHREE 1233</option>     
+                                <option value="SHREE-DEV-1234">SHREE 1234</option>     
+                                <option value="SHREE-DEV-1235">SHREE 1235</option>     
+                                <option value="SHREE-DEV-1236">SHREE 1236</option>     
+                                <option value="SHREE-DEV-1237">SHREE 1237</option>     
+                                <option value="SHREE-DEV-1240">SHREE 1240</option>     
+                                <option value="SHREE-DEV-1241">SHREE 1241</option>     
+                                <option value="SHREE-DEV-1242">SHREE 1242</option>     
+                                <option value="SHREE-DEV-1243">SHREE 1243</option>     
+                                <option value="SHREE-DEV-1244">SHREE 1244</option>     
+                                <option value="SHREE-DEV-1245">SHREE 1245</option>     
+                                <option value="SHREE-DEV-1246">SHREE 1246</option>     
+                                <option value="SHREE-DEV-1247">SHREE 1247</option>     
+                                <option value="SHREE-DEV-1248">SHREE 1248</option>     
+                                <option value="SHREE-DEV-1249">SHREE 1249</option>     
+                                <option value="SHREE-DEV-1250">SHREE 1250</option>     
+                                <option value="SHREE-DEV-1251">SHREE 1251</option>     
+                                <option value="SHREE-DEV-1252">SHREE 1252</option>     
+                                <option value="SHREE-DEV-1253">SHREE 1253</option>     
+                                <option value="SHREE-DEV-1254">SHREE 1254</option>     
+                                <option value="SHREE-DEV-1255">SHREE 1255</option>     
+                                <option value="SHREE-DEV-1256">SHREE 1256</option>     
+                                <option value="SHREE-DEV-1257">SHREE 1257</option>     
+                                <option value="SHREE-DEV-1258">SHREE 1258</option>     
+                                <option value="SHREE-DEV-1259">SHREE 1259</option>     
+                                <option value="SHREE-DEV-1260">SHREE 1260</option>     
+                                <option value="SHREE-DEV-1261">SHREE 1261</option>     
+                                <option value="SHREE-DEV-1262">SHREE 1262</option>     
+                                <option value="SHREE-DEV-1263">SHREE 1263</option>     
+                                <option value="SHREE-DEV-1264">SHREE 1264</option>     
+                                <option value="SHREE-DEV-1265">SHREE 1265</option>     
+                                <option value="SHREE-DEV-1266">SHREE 1266</option>     
+                                <option value="SHREE-DEV-1267">SHREE 1267</option>     
+                                <option value="SHREE-DEV-1270">SHREE 1270</option>     
+                                <option value="SHREE-DEV-1271">SHREE 1271</option>     
+                                <option value="SHREE-DEV-1274">SHREE 1274</option>     
+                                <option value="SHREE-DEV-1275">SHREE 1275</option>     
+                                <option value="SHREE-DEV-1276">SHREE 1276</option>     
+                                <option value="SHREE-DEV-1279">SHREE 1279</option>     
+                                <option value="SHREE-DEV-1280">SHREE 1280</option>     
+                                <option value="SHREE-DEV-1281">SHREE 1281</option>     
+                                <option value="SHREE-DEV-1282">SHREE 1282</option>     
+                                <option value="SHREE-DEV-1283">SHREE 1283</option>     
+                                <option value="SHREE-DEV-1284">SHREE 1284</option>     
+                                <option value="SHREE-DEV-1285">SHREE 1285</option>     
+                                <option value="SHREE-DEV-1286">SHREE 1286</option>     
+                                <option value="SHREE-DEV-1287">SHREE 1287</option>     
+                                <option value="SHREE-DEV-1288">SHREE 1288</option>     
+                                <option value="SHREE-DEV-1289">SHREE 1289</option>     
+                                <option value="SHREE-DEV-1290">SHREE 1290</option>     
+                                <option value="SHREE-DEV-1291">SHREE 1291</option>     
+                                <option value="SHREE-DEV-1292">SHREE 1292</option>     
+                                <option value="SHREE-DEV-1293">SHREE 1293</option>     
+                                <option value="SHREE-DEV-1294">SHREE 1294</option>     
+                                <option value="SHREE-DEV-1295">SHREE 1295</option>     
+                                <option value="SHREE-DEV-1296">SHREE 1296</option>     
+                                <option value="SHREE-DEV-1297">SHREE 1297</option>     
+                                <option value="SHREE-DEV-1298">SHREE 1298</option>     
+                                <option value="SHREE-DEV-1299">SHREE 1299</option>     
+                                <option value="SHREE-DEV-2001">SHREE 2001</option>     
+                                <option value="SHREE-DEV-2002">SHREE 2002</option>     
+                                <option value="SHREE-DEV-2003">SHREE 2003</option>     
+                                <option value="SHREE-DEV-2004">SHREE 2004</option>     
+                                <option value="SHREE-DEV-2005">SHREE 2005</option>     
+                                <option value="SHREE-DEV-2006">SHREE 2006</option>     
+                                <option value="SHREE-DEV-2007">SHREE 2007</option>     
+                                <option value="SHREE-DEV-2008">SHREE 2008</option>     
+                                <option value="SHREE-DEV-2009">SHREE 2009</option>     
+                                <option value="SHREE-DEV-2010">SHREE 2010</option>     
+                                <option value="SHREE-DEV-2011">SHREE 2011</option>     
+                                <option value="SHREE-DEV-2300">SHREE 2300</option>     
+                                <option value="SHREE-DEV-2301">SHREE 2301</option>     
+                                <option value="SHREE-DEV-2305">SHREE 2305</option>     
+                                <option value="SHREE-DEV-2306">SHREE 2306</option>     
+                                <option value="SHREE-DEV-2307">SHREE 2307</option>     
+                                <option value="SHREE-DEV-2308">SHREE 2308</option>     
+                                <option value="SHREE-DEV-2309">SHREE 2309</option>     
+                                <option value="SHREE-DEV-2310">SHREE 2310</option>     
+                                <option value="SHREE-DEV-2311">SHREE 2311</option>     
+                                <option value="SHREE-DEV-2312">SHREE 2312</option>     
+                                <option value="SHREE-DEV-2313">SHREE 2313</option>     
+                                <option value="SHREE-DEV-2314">SHREE 2314</option>     
+                                <option value="SHREE-DEV-2315">SHREE 2315</option>     
+                                <option value="SHREE-DEV-2317">SHREE 2317</option>     
+                                <option value="SHREE-DEV-2318">SHREE 2318</option>     
+                                <option value="SHREE-DEV-2319">SHREE 2319</option>     
+                                <option value="SHREE-DEV-2320">SHREE 2320</option>     
+                                <option value="SHREE-DEV-2324">SHREE 2324</option>     
+                                <option value="SHREE-DEV-2325">SHREE 2325</option>     
+                                <option value="SHREE-DEV-2326">SHREE 2326</option>     
+                                <option value="SHREE-DEV-2327">SHREE 2327</option>     
+                                <option value="SHREE-DEV-2328">SHREE 2328</option>     
+                                <option value="SHREE-DEV-2329">SHREE 2329</option>     
+                                <option value="SHREE-DEV-2330">SHREE 2330</option>     
+                                <option value="SHREE-DEV-2331">SHREE 2331</option>     
+                                <option value="SHREE-DEV-2332">SHREE 2332</option>     
+                                <option value="SHREE-DEV-2333">SHREE 2333</option>     
+                                <option value="SHREE-DEV-2334">SHREE 2334</option>     
+                                <option value="SHREE-DEV-2335">SHREE 2335</option>     
+                                <option value="SHREE-DEV-2336">SHREE 2336</option>     
+                                <option value="SHREE-DEV-2337">SHREE 2337</option>     
+                                <option value="SHREE-DEV-2338">SHREE 2338</option>     
+                                <option value="SHREE-DEV-2339">SHREE 2339</option>     
+                                <option value="SHREE-DEV-2340">SHREE 2340</option>     
+                                <option value="SHREE-DEV-2341">SHREE 2341</option>     
+                                <option value="SHREE-DEV-2342">SHREE 2342</option>     
+                                <option value="SHREE-DEV-2343">SHREE 2343</option>     
+                                <option value="SHREE-DEV-2344">SHREE 2344</option>     
+                                <option value="SHREE-DEV-2345">SHREE 2345</option>     
+                                <option value="SHREE-DEV-2346">SHREE 2346</option>     
+                                <option value="SHREE-DEV-2347">SHREE 2347</option>     
+                                <option value="SHREE-DEV-2348">SHREE 2348</option>     
+                                <option value="SHREE-DEV-2349">SHREE 2349</option>     
+                                <option value="SHREE-DEV-2350">SHREE 2350</option>     
+                                <option value="SHREE-DEV-2351">SHREE 2351</option>     
+                                <option value="SHREE-DEV-2352">SHREE 2352</option>     
+                                <option value="SHREE-DEV-2353">SHREE 2353</option>     
+                                <option value="SHREE-DEV-2354">SHREE 2354</option>     
+                                <option value="SHREE-DEV-2355">SHREE 2355</option>     
+                                <option value="SHREE-DEV-2356">SHREE 2356</option>     
+                                <option value="SHREE-DEV-2357">SHREE 2357</option>     
+                                <option value="SHREE-DEV-2358">SHREE 2358</option>     
+                                <option value="SHREE-DEV-2359">SHREE 2359</option>     
+                                <option value="SHREE-DEV-2361">SHREE 2361</option>     
+                                <option value="SHREE-DEV-2362">SHREE 2362</option>     
+                                <option value="SHREE-DEV-2363">SHREE 2363</option>     
+                                <option value="SHREE-DEV-2364">SHREE 2364</option>     
+                                <option value="SHREE-DEV-2365">SHREE 2365</option>     
+                                <option value="SHREE-DEV-2366">SHREE 2366</option>     
+                                <option value="SHREE-DEV-2367">SHREE 2367</option>     
+                                <option value="SHREE-DEV-2368">SHREE 2368</option>     
+                                <option value="SHREE-DEV-2370">SHREE 2370</option>     
+                                <option value="SHREE-DEV-2371">SHREE 2371</option>     
+                                <option value="SHREE-DEV-2372">SHREE 2372</option>     
+                                <option value="SHREE-DEV-2373">SHREE 2373</option>     
+                                <option value="SHREE-DEV-2374">SHREE 2374</option>     
+                                <option value="SHREE-DEV-2375">SHREE 2375</option>     
+                                <option value="SHREE-DEV-2376">SHREE 2376</option>     
+                                <option value="SHREE-DEV-2377">SHREE 2377</option>     
+                                <option value="SHREE-DEV-2378">SHREE 2378</option>     
+                                <option value="SHREE-DEV-2379">SHREE 2379</option>     
+                                <option value="SHREE-DEV-2380">SHREE 2380</option>     
+                                <option value="SHREE-DEV-2381">SHREE 2381</option>     
+                                <option value="SHREE-DEV-2382">SHREE 2382</option>     
+                                <option value="SHREE-DEV-2383">SHREE 2383</option>     
+                                <option value="SHREE-DEV-2384">SHREE 2384</option>     
+                                <option value="SHREE-DEV-2385">SHREE 2385</option>     
+                                <option value="SHREE-DEV-2386">SHREE 2386</option>     
+                                <option value="SHREE-DEV-2387">SHREE 2387</option>     
+                                <option value="SHREE-DEV-2388">SHREE 2388</option>     
+                                <option value="SHREE-DEV-2389">SHREE 2389</option>     
+                                <option value="SHREE-DEV-2392">SHREE 2392</option>     
+                                <option value="SHREE-DEV-2393">SHREE 2393</option>     
+                                <option value="SHREE-DEV-2394">SHREE 2394</option>     
+                                <option value="SHREE-DEV-2395">SHREE 2395</option>     
+                                <option value="SHREE-DEV-2396">SHREE 2396</option>     
+                                <option value="SHREE-DEV-2402">SHREE 2402</option>     
+                                <option value="SHREE-DEV-2403">SHREE 2403</option>     
+                                <option value="SHREE-DEV-2404">SHREE 2404</option>     
+                                <option value="SHREE-DEV-2406">SHREE 2406</option>     
+                                <option value="SHREE-DEV-2407">SHREE 2407</option>     
+                                <option value="SHREE-DEV-2408">SHREE 2408</option>     
+                                <option value="SHREE-DEV-2409">SHREE 2409</option>     
+                                <option value="SHREE-DEV-2410">SHREE 2410</option>     
+                                <option value="SHREE-DEV-2411">SHREE 2411</option>     
+                                <option value="SHREE-DEV-2412">SHREE 2412</option>     
+                                <option value="SHREE-DEV-2413">SHREE 2413</option>     
+                                <option value="SHREE-DEV-2414">SHREE 2414</option>     
+                                <option value="SHREE-DEV-2415">SHREE 2415</option>     
+                                <option value="SHREE-DEV-2416">SHREE 2416</option>     
+                                <option value="SHREE-DEV-2417">SHREE 2417</option>     
+                                <option value="SHREE-DEV-2418">SHREE 2418</option>     
+                                <option value="SHREE-DEV-2419">SHREE 2419</option>     
+                                <option value="SHREE-DEV-2420">SHREE 2420</option>     
+                                <option value="SHREE-DEV-2421">SHREE 2421</option>     
+                                <option value="SHREE-DEV-2422">SHREE 2422</option>     
+                                <option value="SHREE-DEV-2423">SHREE 2423</option>     
+                                <option value="SHREE-DEV-2425">SHREE 2425</option>     
+                                <option value="SHREE-DEV-2426">SHREE 2426</option>     
+                                <option value="SHREE-DEV-2427">SHREE 2427</option>     
+                                <option value="SHREE-DEV-2428">SHREE 2428</option>     
+                                <option value="SHREE-DEV-2429">SHREE 2429</option>     
+                                <option value="SHREE-DEV-2430">SHREE 2430</option>     
+                                <option value="SHREE-DEV-2431">SHREE 2431</option>     
+                                <option value="SHREE-DEV-2432">SHREE 2432</option>     
+                                <option value="SHREE-DEV-2433">SHREE 2433</option>     
+                                <option value="SHREE-DEV-2434">SHREE 2434</option>     
+                                <option value="SHREE-DEV-2435">SHREE 2435</option>     
+                                <option value="SHREE-DEV-2436">SHREE 2436</option>     
+                                <option value="SHREE-DEV-2437">SHREE 2437</option>     
+                                <option value="SHREE-DEV-2438">SHREE 2438</option>     
+                                <option value="SHREE-DEV-2439">SHREE 2439</option>     
+                                <option value="SHREE-DEV-2440">SHREE 2440</option>     
+                                <option value="SHREE-DEV-2441">SHREE 2441</option>     
+                                <option value="SHREE-DEV-2442">SHREE 2442</option>     
+                                <option value="SHREE-DEV-2443">SHREE 2443</option>     
+                                <option value="SHREE-DEV-2444">SHREE 2444</option>     
+                                <option value="SHREE-DEV-2445">SHREE 2445</option>     
+                                <option value="SHREE-DEV-2448">SHREE 2448</option>     
+                                <option value="SHREE-DEV-2453">SHREE 2453</option>     
+                                <option value="SHREE-DEV-2454">SHREE 2454</option>     
+                                <option value="SHREE-DEV-2455">SHREE 2455</option>     
+                                <option value="SHREE-DEV-2457">SHREE 2457</option>     
+                                <option value="SHREE-DEV-2460">SHREE 2460</option>     
+                                <option value="SHREE-DEV-2464">SHREE 2464</option>     
+                                <option value="SHREE-DEV-2465">SHREE 2465</option>     
+                                <option value="SHREE-DEV-2466">SHREE 2466</option>     
+                                <option value="SHREE-DEV-2467">SHREE 2467</option>     
+                                <option value="SHREE-DEV-2468">SHREE 2468</option>     
+                                <option value="SHREE-DEV-2469">SHREE 2469</option>     
+                                <option value="SHREE-DEV-2470">SHREE 2470</option>     
+                                <option value="SHREE-DEV-2471">SHREE 2471</option>     
+                                <option value="SHREE-DEV-2472">SHREE 2472</option>     
+                                <option value="SHREE-DEV-2473">SHREE 2473</option>     
+                                <option value="SHREE-DEV-2475">SHREE 2475</option>     
+                                <option value="SHREE-DEV-2479">SHREE 2479</option>     
+                                <option value="SHREE-DEV-2481">SHREE 2481</option>     
+                                <option value="SHREE-DEV-2483">SHREE 2483</option>     
+                                <option value="SHREE-DEV-2484">SHREE 2484</option>     
+                                <option value="SHREE-DEV-2488">SHREE 2488</option>     
+                                <option value="SHREE-DEV-2489">SHREE 2489</option>     
+                                <option value="SHREE-DEV-2491">SHREE 2491</option>     
+                                <option value="SHREE-DEV-2495">SHREE 2495</option>     
+                                <option value="SHREE-DEV-2496">SHREE 2496</option>     
+                                <option value="SHREE-DEV-2497">SHREE 2497</option>     
+                                <option value="SHREE-DEV-3500">SHREE 3500</option>     
+                                <option value="SHREE-DEV-3503">SHREE 3503</option>     
+                                <option value="SHREE-DEV-3513">SHREE 3513</option>     
+                                <option value="SHREE-DEV-3514">SHREE 3514</option>     
+                                <option value="SHREE-DEV-3515">SHREE 3515</option>     
+                                <option value="SHREE-DEV-3520">SHREE 3520</option>     
+                                <option value="SHREE-DEV-3521">SHREE 3521</option>     
+                                <option value="SHREE-DEV-3525">SHREE 3525</option>     
+                                <option value="SHREE-DEV-3526">SHREE 3526</option>     
+                                <option value="SHREE-DEV-3528">SHREE 3528</option>     
+                                <option value="SHREE-DEV-3529">SHREE 3529</option>     
+                                <option value="SHREE-DEV-3532">SHREE 3532</option>     
+                                <option value="SHREE-DEV-3534">SHREE 3534</option>     
+                                <option value="SHREE-DEV-3536">SHREE 3536</option>     
+                                <option value="SHREE-DEV-3538">SHREE 3538</option>     
+                                <option value="SHREE-DEV-3539">SHREE 3539</option>     
+                                <option value="SHREE-DEV-3542">SHREE 3542</option>     
+                                <option value="SHREE-DEV-3543">SHREE 3543</option>     
+                                <option value="SHREE-DEV-3549">SHREE 3549</option>     
+                                <option value="SHREE-DEV-3550">SHREE 3550</option>     
+                                <option value="SHREE-DEV-3551">SHREE 3551</option>     
+                                <option value="SHREE-DEV-3552">SHREE 3552</option>     
+                                <option value="SHREE-DEV-3553">SHREE 3553</option>     
+                                <option value="SHREE-DEV-3554">SHREE 3554</option>     
+                                <option value="SHREE-DEV-3567">SHREE 3567</option>     
+                                <option value="SHREE-DEV-3568">SHREE 3568</option>     
+                                <option value="SHREE-DEV-3572">SHREE 3572</option>     
+                                <option value="SHREE-DEV-3573">SHREE 3573</option>     
+                                <option value="SHREE-DEV-3574">SHREE 3574</option>     
+                                <option value="SHREE-DEV-3575">SHREE 3575</option>     
+                                <option value="SHREE-DEV-3577">SHREE 3577</option>     
+                                <option value="SHREE-DEV-3580">SHREE 3580</option>     
+                                <option value="SHREE-DEV-3581">SHREE 3581</option>     
+                                <option value="SHREE-DEV-3584">SHREE 3584</option>     
+                                <option value="SHREE-DEV-3588">SHREE 3588</option>     
+                                <option value="SHREE-DEV-3589">SHREE 3589</option>   
+                                
+                                <option value="SHREE-ENG-0010">SHREE-0010</option>
+                                <option value="SHREE-ENG-0011">SHREE-0011</option>
+                                <option value="SHREE-ENG-0012">SHREE-0012</option>
+                                <option value="SHREE-ENG-0013">SHREE-0013</option>
+                                <option value="SHREE-ENG-0014">SHREE-0014</option>
+                                <option value="SHREE-ENG-0015">SHREE-0015</option>
+                                <option value="SHREE-ENG-0016">SHREE-0016</option>
+                                <option value="SHREE-ENG-0017">SHREE-0017</option>
+                                <option value="SHREE-ENG-0018">SHREE-0018</option>
+                                <option value="SHREE-ENG-0019">SHREE-0019</option>
+                                <option value="SHREE-ENG-0020">SHREE-0020</option>
+                                <option value="SHREE-ENG-0021">SHREE-0021</option>
+                                <option value="SHREE-ENG-0022">SHREE-0022</option>
+                                <option value="SHREE-ENG-0023">SHREE-0023</option>
+                                <option value="SHREE-ENG-0024">SHREE-0024</option>
+                                <option value="SHREE-ENG-0025">SHREE-0025</option>
+                                <option value="SHREE-ENG-0026">SHREE-0026</option>
+                                <option value="SHREE-ENG-0027">SHREE-0027</option>
+                                <option value="SHREE-ENG-0028">SHREE-0028</option>
+                                <option value="SHREE-ENG-0029">SHREE-0029</option>
+                                <option value="SHREE-ENG-0030">SHREE-0030</option>
+                                <option value="SHREE-ENG-0031">SHREE-0031</option>
+                                <option value="SHREE-ENG-0032">SHREE-0032</option>
+                                <option value="SHREE-ENG-0033">SHREE-0033</option>
+                                <option value="SHREE-ENG-0034">SHREE-0034</option>
+                                <option value="SHREE-ENG-0035">SHREE-0035</option>
+                                <option value="SHREE-ENG-0036">SHREE-0036</option>
+                                <option value="SHREE-ENG-0037">SHREE-0037</option>
+                                <option value="SHREE-ENG-0038">SHREE-0038</option>
+                                <option value="SHREE-ENG-0039">SHREE-0039</option>
+                                <option value="SHREE-ENG-0040">SHREE-0040</option>
+                                <option value="SHREE-ENG-0041">SHREE-0041</option>
+                                <option value="SHREE-ENG-0042">SHREE-0042</option>
+                                <option value="SHREE-ENG-0043">SHREE-0043</option>
+                                <option value="SHREE-ENG-0044">SHREE-0044</option>
+                                <option value="SHREE-ENG-0045">SHREE-0045</option>
+                                <option value="SHREE-ENG-0046">SHREE-0046</option>
+                                <option value="SHREE-ENG-0047">SHREE-0047</option>
+                                <option value="SHREE-ENG-0048">SHREE-0048</option>
+                                <option value="SHREE-ENG-0049">SHREE-0049</option>
+                                <option value="SHREE-ENG-0050">SHREE-0050</option>
+                                <option value="SHREE-ENG-0051">SHREE-0051</option>
+                                <option value="SHREE-ENG-0052">SHREE-0052</option>
+                                <option value="SHREE-ENG-0053">SHREE-0053</option>
+                                <option value="SHREE-ENG-0054">SHREE-0054</option>
+                                <option value="SHREE-ENG-0055">SHREE-0055</option>
+                                <option value="SHREE-ENG-0056">SHREE-0056</option>
+                                <option value="SHREE-ENG-0057">SHREE-0057</option>
+                                <option value="SHREE-ENG-0058">SHREE-0058</option>
+                                <option value="SHREE-ENG-0059">SHREE-0059</option>
+                                <option value="SHREE-ENG-0060">SHREE-0060</option>
+                                <option value="SHREE-ENG-0061">SHREE-0061</option>
+                                <option value="SHREE-ENG-0062">SHREE-0062</option>
+                                <option value="SHREE-ENG-0063">SHREE-0063</option>
+                                <option value="SHREE-ENG-0064">SHREE-0064</option>
+                                <option value="SHREE-ENG-0065">SHREE-0065</option>
+                                <option value="SHREE-ENG-0066">SHREE-0066</option>
+                                <option value="SHREE-ENG-0067">SHREE-0067</option>
+                                <option value="SHREE-ENG-0068">SHREE-0068</option>
+                                <option value="SHREE-ENG-0069">SHREE-0069</option>
+                                <option value="SHREE-ENG-0070">SHREE-0070</option>
+                                <option value="SHREE-ENG-0071">SHREE-0071</option>
+                                <option value="SHREE-ENG-0072">SHREE-0072</option>
+                                <option value="SHREE-ENG-0075">SHREE-0075</option>
+                                <option value="SHREE-ENG-0076">SHREE-0076</option>
+                                <option value="SHREE-ENG-0077">SHREE-0077</option>
+                                <option value="SHREE-ENG-0078">SHREE-0078</option>
+                                <option value="SHREE-ENG-0079">SHREE-0079</option>
+                                <option value="SHREE-ENG-0080">SHREE-0080</option>
+                                <option value="SHREE-ENG-0081">SHREE-0081</option>
+                                <option value="SHREE-ENG-0082">SHREE-0082</option>
+                                <option value="SHREE-ENG-0083">SHREE-0083</option>
+                                <option value="SHREE-ENG-0084">SHREE-0084</option>
+                                <option value="SHREE-ENG-0085">SHREE-0085</option>
+                                <option value="SHREE-ENG-0086">SHREE-0086</option>
+                                <option value="SHREE-ENG-0087">SHREE-0087</option>
+                                <option value="SHREE-ENG-0088">SHREE-0088</option>
+                                <option value="SHREE-ENG-0089">SHREE-0089</option>
+                                <option value="SHREE-ENG-0090">SHREE-0090</option>
+                                <option value="SHREE-ENG-0091">SHREE-0091</option>
+                                <option value="SHREE-ENG-0092">SHREE-0092</option>
+                                <option value="SHREE-ENG-0093">SHREE-0093</option>
+                                <option value="SHREE-ENG-0094">SHREE-0094</option>
+                                <option value="SHREE-ENG-0095">SHREE-0095</option>
+                                <option value="SHREE-ENG-0096">SHREE-0096</option>
+                                <option value="SHREE-ENG-0097">SHREE-0097</option>
+                                <option value="SHREE-ENG-0098">SHREE-0098</option>
+                                <option value="SHREE-ENG-0099">SHREE-0099</option>
+                                <option value="SHREE-ENG-0100">SHREE-0100</option>
+                                <option value="SHREE-ENG-0101">SHREE-0101</option>
+                                <option value="SHREE-ENG-0102">SHREE-0102</option>
+                                <option value="SHREE-ENG-0103">SHREE-0103</option>
+                                <option value="SHREE-ENG-0104">SHREE-0104</option>
+                                <option value="SHREE-ENG-0105">SHREE-0105</option>
+                                <option value="SHREE-ENG-0106">SHREE-0106</option>
+                                <option value="SHREE-ENG-0107">SHREE-0107</option>
+                                <option value="SHREE-ENG-0108">SHREE-0108</option>
+                                <option value="SHREE-ENG-0109">SHREE-0109</option>
+                                <option value="SHREE-ENG-0110">SHREE-0110</option>
+                                <option value="SHREE-ENG-0111">SHREE-0111</option>
+                                <option value="SHREE-ENG-0112">SHREE-0112</option>
+                                <option value="SHREE-ENG-0113">SHREE-0113</option>
+                                <option value="SHREE-ENG-0114">SHREE-0114</option>
+                                <option value="SHREE-ENG-0115">SHREE-0115</option>
+                                <option value="SHREE-ENG-0116">SHREE-0116</option>
+                                <option value="SHREE-ENG-0117">SHREE-0117</option>
+                                <option value="SHREE-ENG-0118">SHREE-0118</option>
+                                <option value="SHREE-ENG-0119">SHREE-0119</option>
+                                <option value="SHREE-ENG-0120">SHREE-0120</option>
+                                <option value="SHREE-ENG-0121">SHREE-0121</option>
+                                <option value="SHREE-ENG-0122">SHREE-0122</option>
+                                <option value="SHREE-ENG-0123">SHREE-0123</option>
+                                <option value="SHREE-ENG-0124">SHREE-0124</option>
+                                <option value="SHREE-ENG-0125">SHREE-0125</option>
+                                <option value="SHREE-ENG-0126">SHREE-0126</option>
+                                <option value="SHREE-ENG-0127">SHREE-0127</option>
+                                <option value="SHREE-ENG-0128">SHREE-0128</option>
+                                <option value="SHREE-ENG-0129">SHREE-0129</option>
+                                <option value="SHREE-ENG-0130">SHREE-0130</option>
+                                <option value="SHREE-ENG-0131">SHREE-0131</option>
+                                <option value="SHREE-ENG-0132">SHREE-0132</option>
+                                <option value="SHREE-ENG-0133">SHREE-0133</option>
+                                <option value="SHREE-ENG-0134">SHREE-0134</option>
+                                <option value="SHREE-ENG-0135">SHREE-0135</option>
+                                <option value="SHREE-ENG-0136">SHREE-0136</option>
+                                <option value="SHREE-ENG-0137">SHREE-0137</option>
+                                <option value="SHREE-ENG-0138">SHREE-0138</option>
+                                <option value="SHREE-ENG-0139">SHREE-0139</option>
+                                <option value="SHREE-ENG-0140">SHREE-0140</option>
+                                <option value="SHREE-ENG-0141">SHREE-0141</option>
+                                <option value="SHREE-ENG-0142">SHREE-0142</option>
+                                <option value="SHREE-ENG-0143">SHREE-0143</option>
+                                <option value="SHREE-ENG-0144">SHREE-0144</option>
+                                <option value="SHREE-ENG-0145">SHREE-0145</option>
+                                <option value="SHREE-ENG-0146">SHREE-0146</option>
+                                <option value="SHREE-ENG-0147">SHREE-0147</option>
+                                <option value="SHREE-ENG-0148">SHREE-0148</option>
+                                <option value="SHREE-ENG-0149">SHREE-0149</option>
+                                <option value="SHREE-ENG-0150">SHREE-0150</option>
+                                <option value="SHREE-ENG-0151">SHREE-0151</option>
+                                <option value="SHREE-ENG-0152">SHREE-0152</option>
+                                <option value="SHREE-ENG-0153">SHREE-0153</option>
+                                <option value="SHREE-ENG-0154">SHREE-0154</option>
+                                <option value="SHREE-ENG-0155">SHREE-0155</option>
+                                <option value="SHREE-ENG-0156">SHREE-0156</option>
+                                <option value="SHREE-ENG-0157">SHREE-0157</option>
+                                <option value="SHREE-ENG-0158">SHREE-0158</option>
+                                <option value="SHREE-ENG-0159">SHREE-0159</option>
+                                <option value="SHREE-ENG-0160">SHREE-0160</option>
+                                <option value="SHREE-ENG-0161">SHREE-0161</option>
+                                <option value="SHREE-ENG-0162">SHREE-0162</option>
+                                <option value="SHREE-ENG-0163">SHREE-0163</option>
+                                <option value="SHREE-ENG-0164">SHREE-0164</option>
+                                <option value="SHREE-ENG-0165">SHREE-0165</option>
+                                <option value="SHREE-ENG-0166">SHREE-0166</option>
+                                <option value="SHREE-ENG-0167">SHREE-0167</option>
+                                <option value="SHREE-ENG-0168">SHREE-0168</option>
+                                <option value="SHREE-ENG-0169">SHREE-0169</option>
+                                <option value="SHREE-ENG-0170">SHREE-0170</option>
+                                <option value="SHREE-ENG-0171">SHREE-0171</option>
+                                <option value="SHREE-ENG-0172">SHREE-0172</option>
+                                <option value="SHREE-ENG-0175">SHREE-0175</option>
+                                <option value="SHREE-ENG-0176">SHREE-0176</option>
+                                <option value="SHREE-ENG-0177">SHREE-0177</option>
+                                <option value="SHREE-ENG-0178">SHREE-0178</option>
+                                <option value="SHREE-ENG-0179">SHREE-0179</option>
+                                <option value="SHREE-ENG-0180">SHREE-0180</option>
+                                <option value="SHREE-ENG-0181">SHREE-0181</option>
+                                <option value="SHREE-ENG-0182">SHREE-0182</option>
+                                <option value="SHREE-ENG-0183">SHREE-0183</option>
+                                <option value="SHREE-ENG-0184">SHREE-0184</option>
+                                <option value="SHREE-ENG-0185">SHREE-0185</option>
+                                <option value="SHREE-ENG-0186">SHREE-0186</option>
+                                <option value="SHREE-ENG-0187">SHREE-0187</option>
+                                <option value="SHREE-ENG-0188">SHREE-0188</option>
+                                <option value="SHREE-ENG-0189">SHREE-0189</option>
+                                <option value="SHREE-ENG-0190">SHREE-0190</option>
+                                <option value="SHREE-ENG-0191">SHREE-0191</option>
+                                <option value="SHREE-ENG-0192">SHREE-0192</option>
+                                <option value="SHREE-ENG-0193">SHREE-0193</option>
+                                <option value="SHREE-ENG-0194">SHREE-0194</option>
+                                <option value="SHREE-ENG-0195">SHREE-0195</option>
+                                <option value="SHREE-ENG-0196">SHREE-0196</option>
+                                <option value="SHREE-ENG-0197">SHREE-0197</option>
+                                <option value="SHREE-ENG-0198">SHREE-0198</option>
+                                <option value="SHREE-ENG-0199">SHREE-0199</option>
+                                <option value="SHREE-ENG-0250">SHREE-0250</option>
+                                <option value="SHREE-ENG-0251">SHREE-0251</option>
+                                <option value="SHREE-ENG-0252">SHREE-0252</option>
+                                <option value="SHREE-ENG-0253">SHREE-0253</option>
+                                <option value="SHREE-ENG-0254">SHREE-0254</option>
+                                <option value="SHREE-ENG-0255">SHREE-0255</option>
+                                <option value="SHREE-ENG-0256">SHREE-0256</option>
+                                <option value="SHREE-ENG-0257">SHREE-0257</option>
+                                <option value="SHREE-ENG-0258">SHREE-0258</option>
+                                <option value="SHREE-ENG-0259">SHREE-0259</option>
+                                <option value="SHREE-ENG-0260">SHREE-0260</option>
+                                <option value="SHREE-ENG-0261">SHREE-0261</option>
+                                <option value="SHREE-ENG-0262">SHREE-0262</option>
+                                <option value="SHREE-ENG-0263">SHREE-0263</option>
+                                <option value="SHREE-ENG-0264">SHREE-0264</option>
+                                <option value="SHREE-ENG-0265">SHREE-0265</option>
+                                <option value="SHREE-ENG-0266">SHREE-0266</option>
+                                <option value="SHREE-ENG-0267">SHREE-0267</option>
+                                <option value="SHREE-ENG-0268">SHREE-0268</option>
+                                <option value="SHREE-ENG-0269">SHREE-0269</option>
+                                <option value="SHREE-ENG-0270">SHREE-0270</option>
+                                <option value="SHREE-ENG-0271">SHREE-0271</option>
+                                <option value="SHREE-ENG-0272">SHREE-0272</option>
+                                <option value="SHREE-ENG-0273">SHREE-0273</option>
+                                <option value="SHREE-ENG-0274">SHREE-0274</option>
+                                <option value="SHREE-ENG-0275">SHREE-0275</option>
+                                <option value="SHREE-ENG-0276">SHREE-0276</option>
+                                <option value="SHREE-ENG-0277">SHREE-0277</option>
+                                <option value="SHREE-ENG-0278">SHREE-0278</option>
+                                <option value="SHREE-ENG-0279">SHREE-0279</option>
+                                <option value="SHREE-ENG-0280">SHREE-0280</option>
+                                <option value="SHREE-ENG-0281">SHREE-0281</option>
+                                <option value="SHREE-ENG-0282">SHREE-0282</option>
+                                <option value="SHREE-ENG-0283">SHREE-0283</option>
+                                <option value="SHREE-ENG-0284">SHREE-0284</option>
+                                <option value="SHREE-ENG-0285">SHREE-0285</option>
+                                <option value="SHREE-ENG-0286">SHREE-0286</option>
+                                <option value="SHREE-ENG-0287">SHREE-0287</option>
+                                <option value="SHREE-ENG-0288">SHREE-0288</option>
+                                <option value="SHREE-ENG-0289">SHREE-0289</option>
+                                <option value="SHREE-ENG-0290">SHREE-0290</option>
+                                <option value="SHREE-ENG-0291">SHREE-0291</option>
+                                <option value="SHREE-ENG-0292">SHREE-0292</option>
+                                <option value="SHREE-ENG-0293">SHREE-0293</option>
+                                <option value="SHREE-ENG-0294">SHREE-0294</option>
+                                <option value="SHREE-ENG-0295">SHREE-0295</option>
+                                <option value="SHREE-ENG-0296">SHREE-0296</option>
+                                <option value="SHREE-ENG-0297">SHREE-0297</option>
+                                <option value="SHREE-ENG-0298">SHREE-0298</option>
+                                <option value="SHREE-ENG-0299">SHREE-0299</option>
+                                <option value="SHREE-ENG-0310">SHREE-0310</option>
+                                <option value="SHREE-ENG-0311">SHREE-0311</option>
+                                <option value="SHREE-ENG-0312">SHREE-0312</option>
+                                <option value="SHREE-ENG-0313">SHREE-0313</option>
+                                <option value="SHREE-ENG-0314">SHREE-0314</option>
+                                <option value="SHREE-ENG-0315">SHREE-0315</option>
+                                <option value="SHREE-ENG-0316">SHREE-0316</option>
+                                <option value="SHREE-ENG-0317">SHREE-0317</option>
+                                <option value="SHREE-ENG-0318">SHREE-0318</option>
+                                <option value="SHREE-ENG-0319">SHREE-0319</option>
+                                <option value="SHREE-ENG-0320">SHREE-0320</option>
+                                <option value="SHREE-ENG-0321">SHREE-0321</option>
+                                <option value="SHREE-ENG-0322">SHREE-0322</option>
+                                <option value="SHREE-ENG-0323">SHREE-0323</option>
+                                <option value="SHREE-ENG-0324">SHREE-0324</option>
+                                <option value="SHREE-ENG-0325">SHREE-0325</option>
+                                <option value="SHREE-ENG-0326">SHREE-0326</option>
+                                <option value="SHREE-ENG-0327">SHREE-0327</option>
+                                <option value="SHREE-ENG-0328">SHREE-0328</option>
+                                <option value="SHREE-ENG-0329">SHREE-0329</option>
+                                <option value="SHREE-ENG-0330">SHREE-0330</option>
+                                <option value="SHREE-ENG-0331">SHREE-0331</option>
+                                <option value="SHREE-ENG-0332">SHREE-0332</option>
+                                <option value="SHREE-ENG-0333">SHREE-0333</option>
+                                <option value="SHREE-ENG-0334">SHREE-0334</option>
+                                <option value="SHREE-ENG-0335">SHREE-0335</option>
+                                <option value="SHREE-ENG-0336">SHREE-0336</option>
+                                <option value="SHREE-ENG-0337">SHREE-0337</option>
+                                <option value="SHREE-ENG-0338">SHREE-0338</option>
+                                <option value="SHREE-ENG-0339">SHREE-0339</option>
+                                <option value="SHREE-ENG-0340">SHREE-0340</option>
+                                <option value="SHREE-ENG-0341">SHREE-0341</option>
+                                <option value="SHREE-ENG-0342">SHREE-0342</option>
+                                <option value="SHREE-ENG-0343">SHREE-0343</option>
+                                <option value="SHREE-ENG-0344">SHREE-0344</option>
+                                <option value="SHREE-ENG-0345">SHREE-0345</option>
+                                <option value="SHREE-ENG-0346">SHREE-0346</option>
+                                <option value="SHREE-ENG-0347">SHREE-0347</option>
+                                <option value="SHREE-ENG-0348">SHREE-0348</option>
+                                <option value="SHREE-ENG-0349">SHREE-0349</option>
+                                <option value="SHREE-ENG-0350">SHREE-0350</option>
+                                <option value="SHREE-ENG-0351">SHREE-0351</option>
+                                <option value="SHREE-ENG-0352">SHREE-0352</option>
+                                <option value="SHREE-ENG-0353">SHREE-0353</option>
+                                <option value="SHREE-ENG-0354">SHREE-0354</option>
+                                <option value="SHREE-ENG-0355">SHREE-0355</option>
+                                <option value="SHREE-ENG-0356">SHREE-0356</option>
+                                <option value="SHREE-ENG-0357">SHREE-0357</option>
+                                <option value="SHREE-ENG-0358">SHREE-0358</option>
+                                <option value="SHREE-ENG-0359">SHREE-0359</option>
+                                <option value="SHREE-ENG-0360">SHREE-0360</option>
+                                <option value="SHREE-ENG-0361">SHREE-0361</option>
+                                <option value="SHREE-ENG-0362">SHREE-0362</option>
+                                <option value="SHREE-ENG-0363">SHREE-0363</option>
+                                <option value="SHREE-ENG-0364">SHREE-0364</option>
+                                <option value="SHREE-ENG-0365">SHREE-0365</option>
+                                <option value="SHREE-ENG-0366">SHREE-0366</option>
+                                <option value="SHREE-ENG-0367">SHREE-0367</option>
+                                <option value="SHREE-ENG-0368">SHREE-0368</option>
+                                <option value="SHREE-ENG-0369">SHREE-0369</option>
+                                <option value="SHREE-ENG-0370">SHREE-0370</option>
+                                <option value="SHREE-ENG-0371">SHREE-0371</option>
+                                <option value="SHREE-ENG-0372">SHREE-0372</option>
+                                <option value="SHREE-ENG-0373">SHREE-0373</option>
+                                <option value="SHREE-ENG-0374">SHREE-0374</option>
+                                <option value="SHREE-ENG-0375">SHREE-0375</option>
+                                <option value="SHREE-ENG-0376">SHREE-0376</option>
+                                <option value="SHREE-ENG-0377">SHREE-0377</option>
+                                <option value="SHREE-ENG-0378">SHREE-0378</option>
+                                <option value="SHREE-ENG-0379">SHREE-0379</option>
+                                <option value="SHREE-ENG-0380">SHREE-0380</option>
+                                <option value="SHREE-ENG-0381">SHREE-0381</option>
+                                <option value="SHREE-ENG-0382">SHREE-0382</option>
+                                <option value="SHREE-ENG-0383">SHREE-0383</option>
+                                <option value="SHREE-ENG-0384">SHREE-0384</option>
+                                <option value="SHREE-ENG-0385">SHREE-0385</option>
+                                <option value="SHREE-ENG-0386">SHREE-0386</option>
+                                <option value="SHREE-ENG-0387">SHREE-0387</option>
+                                <option value="SHREE-ENG-0388">SHREE-0388</option>
+                                <option value="SHREE-ENG-0389">SHREE-0389</option>
+                                <option value="SHREE-ENG-0390">SHREE-0390</option>
+                                <option value="SHREE-ENG-0391">SHREE-0391</option>
+                                <option value="SHREE-ENG-0392">SHREE-0392</option>
+                                <option value="SHREE-ENG-0393">SHREE-0393</option>
+                                <option value="SHREE-ENG-0394">SHREE-0394</option>
+                                <option value="SHREE-ENG-0395">SHREE-0395</option>
+                                <option value="SHREE-ENG-0396">SHREE-0396</option>
+                                <option value="SHREE-ENG-0397">SHREE-0397</option>
+                                <option value="SHREE-ENG-0398">SHREE-0398</option>
+                                <option value="SHREE-ENG-0399">SHREE-0399</option>
+                                <option value="SHREE-ENG-0440">SHREE-0440</option>
+                                <option value="SHREE-ENG-0441">SHREE-0441</option>
+                                <option value="SHREE-ENG-0442">SHREE-0442</option>
+                                <option value="SHREE-ENG-0443">SHREE-0443</option>
+                                <option value="SHREE-ENG-0444">SHREE-0444</option>
+                                <option value="SHREE-ENG-0445">SHREE-0445</option>
+                                <option value="SHREE-ENG-0446">SHREE-0446</option>
+                                <option value="SHREE-ENG-0447">SHREE-0447</option>
+                                <option value="SHREE-ENG-0448">SHREE-0448</option>
+                                <option value="SHREE-ENG-0449">SHREE-0449</option>
+                                <option value="SHREE-ENG-0451">SHREE-0451</option>
+                                <option value="SHREE-ENG-0452">SHREE-0452</option>
+                                <option value="SHREE-ENG-0453">SHREE-0453</option>
+                                <option value="SHREE-ENG-0454">SHREE-0454</option>
+                                <option value="SHREE-ENG-0455">SHREE-0455</option>
+                                <option value="SHREE-ENG-0456">SHREE-0456</option>
+                                <option value="SHREE-ENG-0457">SHREE-0457</option>
+                                <option value="SHREE-ENG-0458">SHREE-0458</option>
+                                <option value="SHREE-ENG-0459">SHREE-0459</option>
+                                <option value="SHREE-ENG-0460">SHREE-0460</option>
+                                <option value="SHREE-ENG-0461">SHREE-0461</option>
+                                <option value="SHREE-ENG-0462">SHREE-0462</option>
+                                <option value="SHREE-ENG-0463">SHREE-0463</option>
+                                <option value="SHREE-ENG-0464">SHREE-0464</option>
+                                <option value="SHREE-ENG-0465">SHREE-0465</option>
+                                <option value="SHREE-ENG-0466">SHREE-0466</option>
+                                <option value="SHREE-ENG-0467">SHREE-0467</option>
+                                <option value="SHREE-ENG-0468">SHREE-0468</option>
+                                <option value="SHREE-ENG-0469">SHREE-0469</option>
+                                <option value="SHREE-ENG-0470">SHREE-0470</option>
+                                <option value="SHREE-ENG-0471">SHREE-0471</option>
+                                <option value="SHREE-ENG-0472">SHREE-0472</option>
+                                <option value="SHREE-ENG-0473">SHREE-0473</option>
+                                <option value="SHREE-ENG-0474">SHREE-0474</option>
+                                <option value="SHREE-ENG-0475">SHREE-0475</option>
+                                <option value="SHREE-ENG-0476">SHREE-0476</option>
+                                <option value="SHREE-ENG-0477">SHREE-0477</option>
+                                <option value="SHREE-ENG-0478">SHREE-0478</option>
+                                <option value="SHREE-ENG-0479">SHREE-0479</option>
+                                <option value="SHREE-ENG-0480">SHREE-0480</option>
+                                <option value="SHREE-ENG-0481">SHREE-0481</option>
+                                <option value="SHREE-ENG-0482">SHREE-0482</option>
+                                <option value="SHREE-ENG-0483">SHREE-0483</option>
+                                <option value="SHREE-ENG-0484">SHREE-0484</option>
+                                <option value="SHREE-ENG-0485">SHREE-0485</option>
+                                <option value="SHREE-ENG-0486">SHREE-0486</option>
+                                <option value="SHREE-ENG-0487">SHREE-0487</option>
+                                <option value="SHREE-ENG-0488">SHREE-0488</option>
+                                <option value="SHREE-ENG-0489">SHREE-0489</option>
+                                <option value="SHREE-ENG-0490">SHREE-0490</option>
+                                <option value="SHREE-ENG-0491">SHREE-0491</option>
+                                <option value="SHREE-ENG-0492">SHREE-0492</option>
+                                <option value="SHREE-ENG-0493">SHREE-0493</option>
+                                <option value="SHREE-ENG-0494">SHREE-0494</option>
+                                <option value="SHREE-ENG-0495">SHREE-0495</option>
+                                <option value="SHREE-ENG-0496">SHREE-0496</option>
+                                <option value="SHREE-ENG-0497">SHREE-0497</option>
+                                <option value="SHREE-ENG-0498">SHREE-0498</option>
+                                <option value="SHREE-ENG-2001">SHREE-2001</option>
+                                <option value="SHREE-ENG-2002">SHREE-2002</option>
+                                <option value="SHREE-ENG-2003">SHREE-2003</option>
+                                <option value="SHREE-ENG-2004">SHREE-2004</option>
+                                <option value="SHREE-ENG-2005">SHREE-2005</option>
+                                <option value="SHREE-ENG-2006">SHREE-2006</option>
+                                <option value="SHREE-ENG-2007">SHREE-2007</option>
+                                <option value="SHREE-ENG-2008">SHREE-2008</option>
+                                <option value="SHREE-ENG-2009">SHREE-2009</option>
+                                <option value="SHREE-ENG-2010">SHREE-2010</option>
+                                <option value="SHREE-ENG-2011">SHREE-2011</option>
+                   
+                            </select></li>
+                        <li class="text-content">
+                            <img src="IconImages/7.png" />
+                            <textarea id="text" class=""></textarea>
+                        </li>
+                        <li class="paper-size" id="opacity-controll">
+                            <button class="btn" title="Opacity">
+                                <img src="IconImages/17.png" />
+                            </button>
+                            <ul style="width: 160px; padding: 10px;">
+                                <li>
+                                    <div class="control-group">
+                                        <label for="shadow-blur">
+                                            Opacity:</label>
+                                        <input type="range" value="100" min="0" max="100" id="opacity-setting">
+                                    </div>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="paper-size" id="plates">
+                            <button class="btn" title="Name Plate" value="5" style="width: 50px;">
+                                <p>
+                                    Plate</p>
+                            </button>
+                            <ul>
+                                <li>
+                                    <button class="btn clone" value="5" data-clone="1">
+                                        <img src="IconImages/62.png" />
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="btn clone" value="6" data-clone="2">
+                                        <img src="IconImages/63.png" />
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="btn clone" value="7" data-clone="3">
+                                        <img src="IconImages/64.png" />
+                                    </button>
+                                </li>
+                                <li>
+                                    <button class="btn clone" value="8" data-clone="4">
+                                        <img src="IconImages/65.png" />
+                                    </button>
+                                </li>
+                            </ul>
+                        </li>
+                        <li class="paper-size">
+                            <button class="btn resize" title="A4 Size" value="1">
+                                <p>
+                                    A4</p>
+                            </button>
+                        </li>
+                        <li class="paper-size">
+                            <button class="btn resize" title="A3 Size" value="3">
+                                <p>
+                                    A3</p>
+                            </button>
+                        </li>
+                        <li class="canvas-opacity-fill-control">
+                            <div id="controls" style="display: block">
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+                <div id="canvas-oprations">
+                    <div id="complexity" style="display: none">
+                        Canvas complexity (number of paths):<strong></strong>
+                    </div>
+                    <div id="canvas-background" style="display: none">
+                        <label for="canvas-background-picker">
+                            Canvas background:</label><input type="color" id="canvas-background-picker">
+                    </div>
+                    <div id="canvas-wrapper">
+                        <canvas id="canvas" width="1000px;" height="700px;"></canvas>
+                    </div>
+                    <div id="pattern-images">       
+                        <button class="close" id="close-pattern-box" type="button">×</button>
+                        <ul id="patterns-image-list" class="patterns-list">
+                        </ul>
+                    </div>   
+                </div>
+            </div>
+        </div>
+        <img src="data-images/plate/2.png" id="plate-img" width="110" height="11" style="display: none" />
+        <input type="hidden" value="0" id="zoomlevel" />
+        <input type="hidden" value="0" id="entrycount" />
+        <input type="hidden" value="2" id="canvasdocumentsize" />
+        <input type="hidden" value="0" id="canvas-resize-factor" />
+    </div>
+    <!-- Modal -->
+    <div id="background-setup" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                ×</button>
+            <h3 id="myModalLabel">
+                Background Image Selection</h3>
+        </div>
+        <div class="modal-body image-list-box">
+            <ul id="bg-image-list" class="image-list">
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-inverse" data-dismiss="modal" aria-hidden="true">
+                Close</button>
+        </div>
+    </div>
+    <div id="image-setup" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                ×</button>
+            <h3 id="H1">
+                Image/Object Selection</h3>
+        </div>
+        <div class="modal-body image-list-box">
+            <ul id="image-list" class="image-list">
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-inverse" data-dismiss="modal" aria-hidden="true">
+                Close</button>
+        </div>
+    </div>
+    
+    <div id="uploaded-image-setup" class="modal hide fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel"
+        aria-hidden="true">
+        <div class="modal-header">
+            <button type="button" class="close" data-dismiss="modal" aria-hidden="true">
+                ×</button>
+            <h3 id="H1">
+                Uploaded Images</h3>
+        </div>
+        <div class="modal-body image-list-box">
+            <ul id="uploaded-image-list" class="image-list">
+            </ul>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-inverse" data-dismiss="modal" aria-hidden="true">
+                Close</button>
+        </div>
+    </div>                     
+
+    
+    <script src="js/fabric-wrapper.js"></script>
+    <script src="js/jquery.slimscroll.min.js"></script>
+    <script type="text/javascript">
+
+        var canvasBackground = '';
+		var iscanvasBackground = false;
+		var countClick = 0;
+
+
+        $(document).ready(function () {
+			
+			
+			
+
+            //Apply Choosen to serach field
+            $("#search-names").chosen({ max_selected_options: 5, search_contains: true });
+            
+            //Covert Textbox to color palet
+            SHIVSWAROOP.CreateColorPalet();
+
+            //Make left tool panel moveable
+            //SHIVSWAROOP.ToolBoxMoveable();		
+			
+            //Add Entry click bind
+            $("#addName").on('click', function () {
+                SHIVSWAROOP.AddDataEntry('englishText', 'marathiText', 'search-names', 'info');
+                $("#entrycount").html($("#entrycount").val());               
+            });
+
+            $(".push").on('click', function () {
+                SHIVSWAROOP.PushTextonCanvas($(this).attr('id'));
+            });
+
+            $(".showadd").on('click', function () {
+                $("#addEntry").show();
+            })
+
+            $(".close-add").on('click', function () {
+                $("#addEntry").hide();
+                $("#englishText").val("");
+                $("#marathiText").val("");
+                $("#info").html("");
+            })
+
+            $('.image-list-box').slimscroll({
+                height: '320px',
+                width: '680px',
+                allowPageScroll: false,
+                railVisible: true,
+                alwaysVisible: true
+            });
+
+            $("#isBackgroundImageExported").on('click', function () {
+                if ($("#isBackgroundImageExported").is(":checked")) {
+                    canvas.setBackgroundImage(canvasBackground, function () {
+                        canvas.renderAll();
+                    });
+                }
+                else {
+                    canvas.setBackgroundImage('', function () {
+                        canvas.renderAll();
+                    });
+                }
+            })            
+
+            $(".set").on('click', function () {
+                SHIVSWAROOP.applyPreset($(this));
+            })
+
+            $.each($("ul.color-preset li a"), function () {
+                var bordercss = "solid 2px " + $(this).attr('data-border');
+                $(this).css({ 'background-color': $(this).attr('data-color'), border: bordercss })
+            });
+
+            $(".resize").on('click', function () {
+                SHIVSWAROOP.resizeCanvas(parseInt($(this).val(), 10));
+            });
+
+            $(".clone").on('click', function () {
+                SHIVSWAROOP.DrawPlate($(this).attr('data-clone'));
+            });
+
+            $(".draw-plate").on('click', function () {
+
+                if ($(this).attr('plate-type') === '1') {
+                    SHIVSWAROOP.DrawBlankPlate();
+                }
+                else if ($(this).attr('plate-type') === '2') {
+                    SHIVSWAROOP.DrawBlankPlateRounded();
+                }
+                else if ($(this).attr('plate-type') === '3') {
+                    SHIVSWAROOP.DrawBlankPlateDashed();
+                }
+
+            });
+
+            $("#opacity-setting").on('change', function () {
+                SHIVSWAROOP.OpacityControl($(this).val());
+            })
+
+            $("#grid-guide").on("click", function () {
+
+                if ($("div.canvas-container").hasClass('grid-on')) {
+                    $("div.canvas-container").removeClass('grid-on');
+                }
+                else {
+                    $("div.canvas-container").addClass('grid-on');
+                }
+            })
+			
+			$("#canvas-background").on('click',function(){
+				
+				if(!iscanvasBackground)
+				{					
+					canvas.setBackgroundImage(canvasBackground, function () {
+                        canvas.renderAll();
+                    });					
+					iscanvasBackground = true;
+					$(this).html('ON');
+					
+				}
+				else
+				{
+					canvas.setBackgroundImage('', function () {
+                        canvas.renderAll();
+                    });					
+					iscanvasBackground = false;
+					$(this).html('OFF');
+				}
+				
+			})
+			
+			$("#pattern-images").draggable();
+			
+			$("#Patternify").on('click',function(){
+				$("#pattern-images").show();
+			})	
+			
+			$("#close-drop-reg").on('click',function(){
+				$("#file-drop-region").hide();
+			})	
+			
+			$("#upload-data").on('click',function(){
+				$("#file-drop-region").show();
+			})		
+			
+			
+			$("#close-pattern-box").on('click',function(){
+				$("#pattern-images").hide();
+			});	
+			
+			$("#mirror-object-create").on('click',function(){
+				SHIVSWAROOP.makeMirrorObject();
+			});			
+			
+			
+			$("#font-family").bind("keydown change", function(){				
+				setTimeout(function() {					
+					SHIVSWAROOP.changeFont($(this));
+				}, 0);
+			});			
+		
+			//Data Oprations
+			
+			//Get All Names from JSON and add to select for search
+            SHIVSWAROOP.BindSearchInformation('search-names');
+
+            //Prepoulate image objects
+            //SHIVSWAROOP.populateImages('data-images/t-objects/', 'image-list', SHIVSWAROOP.BindAddImageClick);
+            //SHIVSWAROOP.populateImages('data-images/t-banner/', 'bg-image-list', SHIVSWAROOP.BindBackgroundImageClick);
+            //SHIVSWAROOP.populateImages('data-images/t-patterns/', 'patterns-image-list', SHIVSWAROOP.BindPatternImageClick);
+			//SHIVSWAROOP.populateImages('data-images/t-uploads/', 'uploaded-image-list', SHIVSWAROOP.BindUploadAddImageClick);
+			
+			/*$("ul.chosen-choices li.search-field input").on('click',function(){				
+				$("ul.chosen-results li").html()				
+			});*/			
+
+        });
+	
+    </script>
+    <iframe id="save-image" src="" style="display: none"></iframe>
+</body>
+</html>

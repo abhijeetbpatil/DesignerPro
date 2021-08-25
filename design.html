@@ -253,7 +253,7 @@
                             <li class="tool-item full-width " title="location 3">
                                 <i class="material-icons" style="font-size: 24px;">font_download</i>
                                 <div class="inline-item">
-                                    <select id="font-selectin">
+                                    <select id="font-selectin" onchange="setFontFamily(this.value)">
                                         <option value="arial">Arial</option>
                                         <option value="helvetica">Helvetica</option>
                                         <option value="Calibri" default="English" selected>Calibri</option>
@@ -725,6 +725,12 @@
 
             </div>
             <div class="action-panel">
+
+                <!-- <button onclick="setPatternImage()">Click Me</button>
+
+                <button onclick="setPatternImage('http://localhost/designerpro/design-artifacts/patterns/106978841.png')">Click Me 2</button>
+         -->
+
                 <div class="canvas-wrapper" align="center">
                     <canvas id="pro-canvas" width="950" height="625" background-color="red"></canvas>
                 </div> 
