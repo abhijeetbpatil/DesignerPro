@@ -39,21 +39,11 @@
                 <a class="navbar-brand" href="#"><img src="assets/images/logo.svg" alt="Alpino"></a>
             </li>
             <li><a href="javascript:startNewDesign();" title="New"><i class="material-icons">fiber_new</i></a></li>
-            <li><a href="javascript:void(0);" class="menu-sm"><i class="zmdi zmdi-swap"></i></a></li>
+            <!-- <li><a href="javascript:void(0);" class="menu-sm"><i class="material-icons">swap_horiz</i></a></li> -->
             <li class="menuapp-btn"><a href="javascript:void(0);"><i class="material-icons">view_comfy</i></a></li>
             <li class="shape-btn"><a href="javascript:void(0);"><i class="material-icons">grade</i></a></li>
             <li class="pattern-btn"><a href="javascript:void(0);" title="Pattern"><i class="material-icons">texture</i></a></li>
-            <li>
-                <a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ><i class="material-icons">add_a_photo</i> </a>
-                <div class="dropdown-menu" aria-labelledby="dropdownMenuLink">
-                    <div id="file-drop-region">                                
-                        <div id="dropzone-box">
-                            <a href="javascript:void(0)" id="close-drop-reg" class="close">&times;</a>
-                            <input type="file" id="upload-image" class="dropzone"  >
-                        </div>
-                    </div>
-                </div>            
-            </li>
+            <li class="image-add-btn"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ><i class="material-icons">add_a_photo</i> </a></li>
             <li>
                 <a href="javascript:save();">
                     <i class="material-icons">save</i>
@@ -67,74 +57,18 @@
             <li><a href="javascript:void(0);"> <i class="material-icons">local_printshop</i></a></li>
             
             <li><a href="javascript:void(0);" class="fullscreen" data-provide="fullscreen"><i
-                        class="zmdi zmdi-fullscreen"></i></a></li>
+                        class="material-icons">fullscreen</i></a></li>
             <li class="power">
                 <a href="javascript:void(0);" class="js-right-sidebar"><i
-                        class="zmdi zmdi-settings zmdi-hc-spin"></i></a>
-                <a href="javascript:void(0);" class="mega-menu"><i class="zmdi zmdi-power"></i></a>
+                        class="material-icons zmdi-hc-spin">settings</i></a>
+                <a href="javascript:void(0);" class="mega-menu"><i class="material-icons">power_settings_new</i></a>
+                <span class="version-info">v 1.0</span>
             </li>
+          
         </ul>
     </aside>
 
     <aside class="right_menu">
-
-        <div id="product-catlog" class="menu-app catlog">
-            <div class="menu-title">Product Catlog
-                <span class="catlog-close">&times;</span>
-            </div>
-            <div class="slim_scroll">
-                <ul class="list-unstyled menu">
-                    <li><img src="./design-artifacts/products/classic-tshirt.png"></li>
-                    <li><img src="./design-artifacts/products/crew_front.png"></li>
-                    <li><img src="./design-artifacts/products/classic-polo-tee.png"></li>
-                    <li><img src="./design-artifacts/products/sweatshirt.png"></li>
-                    <li><img src="./design-artifacts/products/full-hoodie.png"></li>
-                    <li><img src="./design-artifacts/products/classic-woman-tee.png"></li>
-                    <li><img src="./design-artifacts/products/hoodie.png"></li>
-                    <li><img src="./design-artifacts/products/baby-body-suite.png"></li>
-                    <li><img src="./design-artifacts/products/kid-tee.png"></li>
-                    <li><img src="./design-artifacts/products/apron.png"></li>
-                    <li><img src="./design-artifacts/products/mug.png"></li>
-                    <li><img src="./design-artifacts/products/mug-1.png"></li>
-                    <li><img src="./design-artifacts/products/mug-2.png"></li>
-                    <li><img src="./design-artifacts/products/mug-3.png"></li>
-                    <li><img src="./design-artifacts/products/bag.png"></li>
-                    <li><img src="./design-artifacts/products/bottle.png"></li>
-                    <li><img src="./design-artifacts/products/cap.png"></li>
-                    <li><img src="./design-artifacts/products/key-chain-2.png"></li>
-                    <li><img src="./design-artifacts/products/key-chain.png"></li>
-                    <li><img src="./design-artifacts/products/magnet-2.png"></li>
-                    <li><img src="./design-artifacts/products/magnet.png"></li>
-                    <li><img src="./design-artifacts/products/mouse-pad.png"></li>
-                    <li><img src="./design-artifacts/products/pillow-sq.png"></li>
-                    <li><img src="./design-artifacts/products/pillow-wide.png"></li>
-                    <li><img src="./design-artifacts/products/pillow.png"></li>
-                    <li><img src="./design-artifacts/products/pen-2.png"></li>
-                    <li><img src="./design-artifacts/products/pencil.png"></li>
-                    <li><img src="./design-artifacts/products/puzzle.png"></li>
-                </ul>
-            </div>
-        </div>
-
-        <div id="pattern-catlog" class="menu-app catlog">
-            <div class="menu-title">Pattern Catlog
-                <span class="catlog-close">&times;</span>
-            </div>
-            <div class="slim_scroll">
-                <ul class="list-unstyled menu">                     
-                </ul>
-            </div>
-        </div>
-
-        <div id="shape-catlog" class="menu-app catlog">
-            <div class="menu-title">Shape Catlog
-                <span class="catlog-close">&times;</span>
-            </div>
-            <div class="slim_scroll">
-                <ul class="list-unstyled menu">                     
-                </ul>
-            </div>
-        </div>
 
         <div id="leftsidebar" class="sidebar">
             <div class="menu">
@@ -170,9 +104,9 @@
                                 class="material-icons">flip_to_back</i><span>Send Back</span></a></li>
 
                     <li><a href="javascript:void(0);" class="menu-toggle" title="Color Palette"><i
-                                class="zmdi zmdi-palette"></i><span>Color</span>
+                                class="material-icons">palette</i><span>Color</span>
                         </a>
-                        <ul class="ml-menu color-preview">
+                        <ul class="tool-set color-preview">
                             <li class="tool-item" title="White" data-color="#ffffff"
                                 style="background-color:#ffffff;border: solid 1px #CCC;"></li>
                             <li class="tool-item" title="Gray" data-color="#f0f0f0" style="background-color:#f0f0f0;">
@@ -215,17 +149,78 @@
                                 style="background-color:#c50404;"></li>
                         </ul>
                     </li>
-
+                    <li class="sm_menu_btm">
+                        
+                        <a href="javascript:void(0)" class="menu-toggle" ><i
+                                class="material-icons">gesture</i><span>Free Drawing</span></a>
+                        <ul class="tool-set">
+                            <li class="tool-item full-width " title="location 3">
+                                <a class="btn" id="canvas-drawing-mode" >Enter Drawing Mode</a>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons" style="font-size: 24px;">font_download</i>
+                                <div class="inline-item">
+                                    <select id="drawing-mode-selector" onchange="setDrawingMode('square')" >
+                                        <option value="pencil" >Pencil</option>
+                                        <option value="circle" >Circle</option>
+                                        <option value="spray" >Spray</option>
+                                        <option value="pattern">Pattern</option>
+                                        <option value="hline">hline</option>
+                                        <option value="vline">vline</option>
+                                        <option value="square">square</option>
+                                        <option value="diamond">diamond</option>
+                                        <option value="texture">texture</option>
+                                    </select>
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <i class="material-icons">line_weight</i>
+                                <div class="inline-item">
+                                    <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="">  
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_fill</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-bg-color-selector" onchange="" />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <i class="material-icons">bubble_chart</i>
+                                <div class="inline-item">
+                                    <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="">  
+                                </div>
+                            </li>
+                            <!-- <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_text</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="font-color-selector" onchange="fontColorChange()" />
+                                </div>
+                            </li>
+                           
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="object-opacity" onchange="changeOpacity()">
+                                <span class="badge badge-success float-right" style="margin-right: 10px;"
+                                    id="opacity-display">0</span>
+                            </li> -->
+                        </ul>
+                    </li>
                     <li class="sm_menu_btm"><a href="javascript:void(0)" class="menu-toggle"><i
                                 class="material-icons">text_fields</i><span>Text Editor</span></a>
 
-                        <ul class="ml-menu tool-set">
+                        <ul class="tool-set">
                             <li class="tool-item" title="Add Text" onclick="addText()">
                                 <i class="material-icons">text_fields</i>
-                            </li>
-                            <li class="tool-item" title="location 3" onclick="addTextbox()">
-                                <i class="material-icons">text_fields</i>
-                            </li>
+                            </li>                            
                             <li class="tool-item" title="Make Bold" onclick="toggleBold()">
                                 <i class="material-icons">format_bold</i>
                             </li>
@@ -234,6 +229,9 @@
                             </li>
                             <li class="tool-item" title="Do Underline" onclick="toggleUnderline()">
                                 <i class="material-icons">format_underlined</i>
+                            </li>
+                            <li class="tool-item" title="Add TextBox" onclick="addTextbox()">
+                                <!-- <i class="material-icons">text_fields</i> -->
                             </li>
                             <li class="tool-item" title="Left Align" onclick="setTextAlign('left')">
                                 <i class="material-icons">format_align_left</i>
@@ -278,7 +276,7 @@
                                 </div>
                             </li>
                             <li class="tool-item full-width " title="location 3">
-                                <i class="material-icons">border_color</i>
+                                <i class="material-icons">line_weight</i>
                                 <div class="inline-item-color">
                                     <input type='text' id="font-border-width" style="width: 40px;text-align: center;"
                                         value="0" onchange="fontBorderColorChange()" />
@@ -309,7 +307,7 @@
                     <li class="sm_menu_btm"><a href="javascript:void(0);" class="menu-toggle" title="Rotate"><i
                                 class="material-icons" style="transform: rotate(-28deg);">share</i>
                             <span>Color</span></a>
-                        <ul class="ml-menu tool-set">
+                        <ul class="tool-set">
                             <li class="tool-item full-width " title="location 3">
                                 <div class="control-container">
                                     <input type='text' id="object-angle" style="max-width: 50px;" value="0" />
@@ -325,9 +323,9 @@
                     </li>
 
                     <li class="sm_menu_btm">
-                        <a href="javascript:void(0);" title="Opacity"> <i
+                        <a href="javascript:void(0);" class="menu-toggle" title="Opacity"> <i
                                 class="material-icons">opacity</i><span>Opacity</span></a>
-                        <ul class="ml-menu tool-set">
+                        <ul class="tool-set">
                             <li class="tool-item full-width " title="Set Opacity">
                                 <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
                                     class="slider" id="object-opacity" onchange="changeOpacity()">
@@ -337,68 +335,87 @@
                         </ul>
                     </li>
 
-                    <li class="sm_menu_btm"><a href="javascript:void(0)" class="menu-toggle"><i
-                                class="material-icons">gesture</i><span>Free Drawing</span></a>
-
-                        <ul class="ml-menu tool-set">
-                            <li class="tool-item full-width " title="location 3">
-                                Enter Drawing Mode
-                            </li>
-                            <li class="tool-item full-width " title="location 3">
-                                <i class="material-icons" style="font-size: 24px;">font_download</i>
-                                <div class="inline-item">
-                                    <select id="drawing-mode-selector">
-                                        <option>Pencil</option>
-                                        <option>Circle</option>
-                                        <option>Spray</option>
-                                        <option>Pattern</option>
-                                        <option>hline</option>
-                                        <option>vline</option>
-                                        <option>square</option>
-                                        <option>diamond</option>
-                                        <option>texture</option>
-                                    </select>
-                                </div>
-                            </li>
-                            <li class="tool-item full-width " title="Set Opacity">
-                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
-                                    class="slider" id="object-opacity" onchange="changeOpacity()">
-                                <span class="badge badge-success float-right" style="margin-right: 10px;"
-                                    id="opacity-display">0</span>
-                            </li>
-                            <li class="tool-item full-width " title="location 3">
-                                <i class="material-icons">format_color_text</i>
-                                <div class="inline-item-color">
-                                    <input type='color' id="font-color-selector" onchange="fontColorChange()" />
-                                </div>
-                            </li>
-                            <li class="tool-item full-width " title="location 3">
-                                <i class="material-icons">format_color_fill</i>
-                                <div class="inline-item-color">
-                                    <input type='color' id="font-bg-color-selector" onchange="fontBgColorChange()" />
-                                </div>
-                            </li>
-                            <li class="tool-item full-width " title="Set Opacity">
-                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
-                                    class="slider" id="object-opacity" onchange="changeOpacity()">
-                                <span class="badge badge-success float-right" style="margin-right: 10px;"
-                                    id="opacity-display">0</span>
-                            </li>
-                            <li class="tool-item full-width " title="Set Opacity">
-                                <input type="range" min="1" max="100" value="0" style="margin-top: 3px;width: 120px;"
-                                    class="slider" id="object-opacity" onchange="changeOpacity()">
-                                <span class="badge badge-success float-right" style="margin-right: 10px;"
-                                    id="opacity-display">0</span>
-                            </li>
-                        </ul>
-
-                    </li>
-
+                    
                     <li><input type='text' id="color-selector" class="color-selector" /> </li>
                 </ul>
             </div>
         </div>
 
+        <div id="product-catlog" class="menu-app catlog">
+            <div class="menu-title">Product Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">
+                    <li><img src="./design-artifacts/products/crew_front.png" style="height: 83px;" data-ProductType="tshirt1" ></li>
+                    <li><img src="./design-artifacts/products/mug-1.png" data-ProductType="mug1" ></li>
+                    <!-- <li><img src="./design-artifacts/products/classic-tshirt.png" ></li> -->
+                    <li><img src="./design-artifacts/products/classic-polo-tee.png" data-ProductType="tshirt2"></li>
+                    <!-- <li><img src="./design-artifacts/products/sweatshirt.png"></li> -->
+                    <li><img src="./design-artifacts/products/full-hoodie.png"></li>
+                    <li><img src="./design-artifacts/products/classic-woman-tee.png"></li>
+                    <!-- <li><img src="./design-artifacts/products/hoodie.png"></li> -->
+                    <li><img src="./design-artifacts/products/kid-tee.png"></li>
+                    <li><img src="./design-artifacts/products/baby-body-suite.png"></li>
+                    <li><img src="./design-artifacts/products/apron.png"></li>
+                    <!-- <li><img src="./design-artifacts/products/mug.png"></li> -->
+                    
+                    <!-- <li><img src="./design-artifacts/products/mug-2.png"></li> -->
+                    <!-- <li><img src="./design-artifacts/products/mug-3.png"></li> -->
+                    <li><img src="./design-artifacts/products/bag.png"></li>                    
+                    <li><img src="./design-artifacts/products/cap.png"></li>
+                    <li><img src="./design-artifacts/products/bottle.png"></li>
+                    <li><img src="./design-artifacts/products/key-chain-2.png"></li>
+                    <!-- <li><img src="./design-artifacts/products/key-chain.png"></li> -->
+                    <!-- <li><img src="./design-artifacts/products/magnet-2.png"></li> -->
+                    <!-- <li><img src="./design-artifacts/products/magnet.png"></li> -->
+                    <li><img src="./design-artifacts/products/mouse-pad.png"></li>
+                    <li><img src="./design-artifacts/products/pillow-sq.png"></li>
+                    <!-- <li><img src="./design-artifacts/products/pillow-wide.png"></li> -->
+                    <!-- <li><img src="./design-artifacts/products/pillow.png"></li> -->
+                    <li><img src="./design-artifacts/products/pen-2.png"></li>
+                    <!-- <li><img src="./design-artifacts/products/pencil.png"></li> -->
+                    <!-- <li><img src="./design-artifacts/products/puzzle.png"></li> -->
+                </ul>
+            </div>
+        </div>
+
+        <div id="pattern-catlog" class="menu-app catlog">
+            <div class="menu-title">Pattern Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">                     
+                </ul>
+            </div>
+        </div>
+
+        <div id="shape-catlog" class="menu-app catlog">
+            <div class="menu-title">Shape Catlog
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">                     
+                </ul>
+            </div>
+        </div>
+
+        <div id="images-catlog" class="menu-app catlog">
+            <div class="menu-title">Upload Images
+                <span class="catlog-close">&times;</span>
+            </div>
+            <div id="file-drop-region">                                
+                <div id="dropzone-box">                         
+                    <input type="file" id="upload-image" class="dropzone"  >
+                </div>
+            </div>
+            <div class="slim_scroll">
+                <ul class="list-unstyled menu">                     
+                </ul>
+            </div>
+        </div>
+
+        
         <div id="rightsidebar" class="right-sidebar">
             <ul class="nav nav-tabs">
                 <li class="nav-item"><a class="nav-link active" data-toggle="tab" href="#setting">Setting</a></li>
@@ -676,67 +693,18 @@
                     <li class="action-caption" title="location 3">
                         <i class="zmdi zmdi-palette"></i>
                     </li>
-                    <li class="action-caption" title="location 1">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 2">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 3">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 1">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 2">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 3">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 1">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 2">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 3">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 1">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 2">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 3">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 1">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 2">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
-                    <li class="action-caption" title="location 3">
-                        <i class="zmdi zmdi-palette"></i>
-                    </li>
+                     
                 </ul>
 
             </div>
             <div class="action-panel">
-
-                <!-- <button onclick="setPatternImage()">Click Me</button>
-
-                <button onclick="setPatternImage('http://localhost/designerpro/design-artifacts/patterns/106978841.png')">Click Me 2</button>
-         -->
-
                 <div class="canvas-wrapper" align="center">
                     <canvas id="pro-canvas" width="950" height="625" background-color="red"></canvas>
                 </div> 
             </div>
         </div>
         <div class="footer-bar">
+            
             <ul class="action-bar displaynone">
                 <li class="action-caption" title="Zoom In" id="zoom-in">
                     <i class="material-icons">zoom_in</i>
@@ -914,7 +882,7 @@
     <script src="assets/vendor/spectrum/spectrum.min.js"></script>
     <script src="assets/vendor/fabric/fabric.js"></script>
     <script src="assets/vendor/fabric/fabric-undo-redo.js"></script>
-    <!-- <script src="assets/vendor/dropzone/dropzone.min.js"></script>  -->
+    <!-- <script src="assets/vendor/dropzone/dropzone.min.js"></script> -->
     <script src="assets/js/admin.js"></script>
     <script src="assets/js/fullscreen.js"></script>
     <script src="assets/js/utility.js"></script>
@@ -930,26 +898,8 @@
             DesignProUtility.CreateColorPalet();
             loadPatternImages('./design-artifacts/patterns/');
             loadShapeImages('./design-artifacts/shapes/');
-
-
-            $("#upload-image").on('change', function (e) {			
-                    var reader = new FileReader();
-                    reader.onload = function (event) { 
-                        var imgObj = new Image();
-                        imgObj.src = event.target.result;
-                        imgObj.onload = function () {			
-                            var image = new fabric.Image(imgObj);
-                            image.set({
-                                originX:'left',
-                                originY:'top'
-                            });
-                            canvas.add(image);
-                            canvas.renderAll();			 
-                        }			
-                    }
-                    reader.readAsDataURL(e.target.files[0]);
-                })
-            })
+            
+        })
 
            //$("#upload-widget").dropzone({ url: "/file/post" });
 

@@ -5,6 +5,10 @@ var canvas = new fabric.Canvas('pro-canvas');
 var defalutText = 'DesignPro';
 var freeDrawingMode = 'Pencil';
 var product_guided_img = "";
+var texturePatternBrush,diamondPatternBrush,squarePatternBrush,vLinePatternBrush,hLinePatternBrush;
+var Cw = canvas.width;
+var Ch = canvas.height;
+var selectedProduct;
 
 /************** Global Variables *************/
 
@@ -19,7 +23,8 @@ function changeBoundBox() {
 
 function bindProductSelection() {
     $("#product-catlog li img").on('click', function () {        
-        setCanvasForSelectedProduct($(this)[0].src,1,1);
+        //setCanvasForSelectedProduct($(this)[0].src,1,1);
+        productSelection(this);
     })
 }
 
@@ -42,9 +47,22 @@ function setCanvasForSelectedProduct(image, minScale, maxScale) {
     });
 }
 
+function productSelection(product) {
+    var productType = $(product).attr("data-producttype");
+    selectedProduct = ProductSettings.Products.filter(function (product) {
+        return product.id ===  productType;
+    });
+    var product = selectedProduct[0];
+    canvas.setWidth(product.CanvasWidth);
+    canvas.setHeight(product.CanvasHeight);
+    canvas.backgroundColor = product.canvasBgColor;
+    canvas.setBackgroundImage(product.defaultGuideImage); 
+    //canvas.render();    
+}
+
 function changeColor() {
     $("ul.color-preview li").on('click', function () {
-        product_guided_img.set("backgroundColor", $(this).attr('data-color')).setCoords(); 
+        canvas.backgroundColor =  $(this).attr('data-color');
         canvas.renderAll();
     })
 }
@@ -481,16 +499,13 @@ function hasPattern() {
 }
 
 function getPatternRepeat() {
-    //if ($scope.hasPattern()) {
     if (hasPattern()) {
         return getActiveStyle('fill').repeat;
     }
 }
 
 function addPatternImage(img) {
-
     var imgPath = $(img)[0].src;
-
     if(canvas.getActiveObject())
     {
         setPatternImage(imgPath);
@@ -503,7 +518,6 @@ function addPatternImage(img) {
 
 
 function setPatternImage(imgPath) {    
-
     fabric.util.loadImage(imgPath, function(img) {
         //img.scaleToWidth(100);
         canvas.getActiveObject().set('fill', new fabric.Pattern({
@@ -614,25 +628,35 @@ function setDrawingMode(type) {
     freeDrawingMode = type;
 
     if (type === 'hline') {
-        canvas.freeDrawingBrush = vLinePatternBrush();
+        canvas.freeDrawingBrush = vLinePatternBrush;
     }
     else if (type === 'vline') {
-        canvas.freeDrawingBrush = hLinePatternBrush();
+        canvas.freeDrawingBrush = hLinePatternBrush;
     }
     else if (type === 'square') {
-        canvas.freeDrawingBrush = squarePatternBrush();
+        canvas.freeDrawingBrush = squarePatternBrush;
     }
     else if (type === 'diamond') {
-        canvas.freeDrawingBrush = diamondPatternBrush();
+        canvas.freeDrawingBrush = diamondPatternBrush;
     }
     else if (type === 'texture') {
-        canvas.freeDrawingBrush = texturePatternBrush();
+        canvas.freeDrawingBrush = texturePatternBrush;
     }
     else {
         canvas.freeDrawingBrush = new fabric[type + 'Brush'](canvas);
     }
-
 }
+
+function initBrushes() {
+    if (!fabric.PatternBrush) return;
+    initVLinePatternBrush();
+    initHLinePatternBrush();
+    initSquarePatternBrush();
+    initDiamondPatternBrush();
+    initImagePatternBrush();
+  }
+
+  //initBrushes();
 
 function getDrawingLineWidth() {
     if (canvas.freeDrawingBrush) {
@@ -678,6 +702,99 @@ function setDrawingLineShadowWidth(value) {
         }
     }
 }
+
+
+
+function initImagePatternBrush() {
+    var img = new Image();
+    img.src = './design-artifacts/patterns/106360640.png';
+    texturePatternBrush = new fabric.PatternBrush(canvas);
+    texturePatternBrush.source = img;
+  }
+
+  function initDiamondPatternBrush() {
+    diamondPatternBrush = new fabric.PatternBrush(canvas);
+    diamondPatternBrush.getPatternSrc = function() {
+
+      var squareWidth = 10, squareDistance = 5;
+      var patternCanvas = fabric.document.createElement('canvas');
+      var rect = new fabric.Rect({
+        width: squareWidth,
+        height: squareWidth,
+        angle: 45,
+        fill: this.color
+      });
+
+      var canvasWidth = rect.getBoundingRect().width;
+
+      patternCanvas.width = patternCanvas.height = canvasWidth + squareDistance;
+      rect.set({ left: canvasWidth / 2, top: canvasWidth / 2 });
+
+      var ctx = patternCanvas.getContext('2d');
+      rect.render(ctx);
+
+      return patternCanvas;
+    };
+  }
+
+  function initSquarePatternBrush() {
+    squarePatternBrush = new fabric.PatternBrush(canvas);
+    squarePatternBrush.getPatternSrc = function() {
+
+      var squareWidth = 10, squareDistance = 2;
+
+      var patternCanvas = fabric.document.createElement('canvas');
+      patternCanvas.width = patternCanvas.height = squareWidth + squareDistance;
+      var ctx = patternCanvas.getContext('2d');
+
+      ctx.fillStyle = this.color;
+      ctx.fillRect(0, 0, squareWidth, squareWidth);
+
+      return patternCanvas;
+    };
+  }
+
+  function initVLinePatternBrush() {
+    vLinePatternBrush = new fabric.PatternBrush(canvas);
+    vLinePatternBrush.getPatternSrc = function() {
+
+      var patternCanvas = fabric.document.createElement('canvas');
+      patternCanvas.width = patternCanvas.height = 10;
+      var ctx = patternCanvas.getContext('2d');
+
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(0, 5);
+      ctx.lineTo(10, 5);
+      ctx.closePath();
+      ctx.stroke();
+
+      return patternCanvas;
+    };
+  }
+
+  function initHLinePatternBrush() {
+    hLinePatternBrush = new fabric.PatternBrush(canvas);
+    hLinePatternBrush.getPatternSrc = function() {
+
+      var patternCanvas = fabric.document.createElement('canvas');
+      patternCanvas.width = patternCanvas.height = 10;
+      var ctx = patternCanvas.getContext('2d');
+
+      ctx.strokeStyle = this.color;
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(5, 0);
+      ctx.lineTo(5, 10);
+      ctx.closePath();
+      ctx.stroke();
+
+      return patternCanvas;
+    };
+  }
+
+
 
 function changeAngle(value) {
     var angleValue = $("#object-angle").val();
@@ -834,7 +951,7 @@ function addText() {
     var text = 'Lorem ipsum dolor sit amet,\nconsectetur adipisicing elit,\nsed do eiusmod tempor incididunt\nut labore et dolore magna aliqua.\n' +
         'Ut enim ad minim veniam,\nquis nostrud exercitation ullamco\nlaboris nisi ut aliquip ex ea commodo consequat.';
 
-    var textSample = new fabric.Text(defalutText.slice(0, DesignProUtility.getRandomInt(0, text.length)), {
+    var textSample = new fabric.IText(defalutText.slice(0, DesignProUtility.getRandomInt(0, text.length)), {
         left: DesignProUtility.getRandomInt(350, 400),
         top: DesignProUtility.getRandomInt(350, 400),
         fontFamily: 'Calibri',
@@ -1020,3 +1137,64 @@ function BindDefaultEvent() {
         .on('path:created', canvas.renderAll())
         .on('selection:cleared', canvas.renderAll());
 }
+
+
+var ProductSettings =  {
+    defalutColor: "",
+    Products: [{
+      id: "tshirt1",
+      CanvasWidth: "530",
+      CanvasHeight: "630",
+      defaultGuideImage: "design-artifacts/products/crew_front.png",
+      canvasBgColor: "#f0f0f0"       
+    },
+    {
+        id: "tshirt2",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "tshirt3",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/classic-polo-tee.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "tshirt4",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/full-hoodie.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "tshirt2",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "tshirt2",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "mug1",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/mug-1.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "tshirt2",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        canvasBgColor: "#f0f0f0"      
+    }],  
+  };

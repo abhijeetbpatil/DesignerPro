@@ -5,15 +5,15 @@
 font-family: 'Roboto', sans-serif; */
 
 @font-face {
-  font-family: "Material Icons";
+  font-family: "Material-Design-Iconic-Font";
   font-style: normal;
   font-weight: 400;
   src: local("Material Icons"), local("MaterialIcons-Regular"),
-    url(https://fonts.gstatic.com/s/materialicons/v19/2fcrYFNaTjcS6g4U3t-Y5ZjZjT5FdEJ140U2DJYC3mY.woff2)
+    url(../fonts/Material-Design-Iconic-Font.woff2)
       format("woff2");
 }
 .material-icons {
-  font-family: "Material Icons";
+  font-family: "Material-Design-Iconic-Font";
   font-weight: normal;
   font-style: normal;
   font-size: 20px;
@@ -18934,9 +18934,15 @@ ul.action-bar {
 }
 
 .tool-set {
-padding: 5px;
-width: 200px;
-left: 50px!important;
+  padding: 5px;
+  width: 200px;
+  left: 50px!important;
+  background-color: #FFF;
+  float: left;
+  left:50px;
+  top:0px;
+  position: absolute;
+  display: none;
 }
 
 .inline-item {
@@ -19000,7 +19006,7 @@ left: 50px!important;
   color: #bbbbbb;
   padding: 5px;
   text-align: center;
-  width: 91%;
+  width: 80%;
   height: 100px;
   background-color: #fff;
   margin: 10px;
@@ -19019,4 +19025,20 @@ left: 50px!important;
 
 .minileftbar .dropdown-toggle::after {
   display: none;
+}
+
+.version-info {
+  font-size: 10px!important;
+  color:#afafaf;
+  display: block;
+  padding: 11px!important;
+  font-weight: bold;
+}
+
+.menu-toggle.toggled {
+  background-color: #ccc;
+}
+
+#shape-catlog ul li path {
+  fill: #f00;
 }

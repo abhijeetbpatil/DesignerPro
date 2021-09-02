@@ -100,12 +100,12 @@ $.AdminAlpino.leftSideBar = {
         _this.checkStatuForResize(true);
         $(window).resize(function() {
             _this.checkStatuForResize(false);
-            _this.resizeCanvas();
+           // _this.resizeCanvas();
         });
 
         //Set Waves
-        //Waves.attach('.menu .list a', ['waves-block']);
-        //Waves.init();
+        Waves.attach('.menu .list a', ['waves-block']);
+        Waves.init();
     },
     checkStatuForResize: function(firstTime) {
         var $body = $('body');
@@ -130,12 +130,12 @@ $.AdminAlpino.leftSideBar = {
         return $('body').hasClass('overlay-open');
     },
     resizeCanvas: function() {        
-        console.log('function called');
-        var canvasWidth = screen.width - 250;
-        var canvasHeight = screen.height - 100;
-        canvas.setWidth(canvasWidth);
-        canvas.setHeight(canvasHeight);
-        canvas.calcOffset();
+        // console.log('function called');
+        // var canvasWidth = screen.width - 250;
+        // var canvasHeight = screen.height - 100;
+        // canvas.setWidth(canvasWidth);
+        // canvas.setHeight(canvasHeight);
+        // canvas.calcOffset();
     }
 };
 
