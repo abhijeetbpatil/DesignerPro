@@ -43,7 +43,7 @@
             <li class="menuapp-btn"><a href="javascript:void(0);"><i class="material-icons">view_comfy</i></a></li>
             <li class="shape-btn"><a href="javascript:void(0);"><i class="material-icons">grade</i></a></li>
             <li class="pattern-btn"><a href="javascript:void(0);" title="Pattern"><i class="material-icons">texture</i></a></li>
-            <li class="image-add-btn"><a href="javascript:void(0);" class="dropdown-toggle" data-toggle="dropdown" aria-expanded="false" ><i class="material-icons">add_a_photo</i> </a></li>
+            <li class="image-add-btn"><a href="javascript:void(0);"><i class="material-icons">add_a_photo</i> </a></li>
             <li>
                 <a href="javascript:save();">
                     <i class="material-icons">save</i>
@@ -348,32 +348,32 @@
             <div class="slim_scroll">
                 <ul class="list-unstyled menu">
                     <li><img src="./design-artifacts/products/crew_front.png" style="height: 83px;" data-ProductType="tshirt1" ></li>
-                    <li><img src="./design-artifacts/products/mug-1.png" data-ProductType="mug1" ></li>
+                    <li><img src="./design-artifacts/products/mug-1.png" data-ProductType="mug" ></li>
                     <!-- <li><img src="./design-artifacts/products/classic-tshirt.png" ></li> -->
-                    <li><img src="./design-artifacts/products/classic-polo-tee.png" data-ProductType="tshirt2"></li>
+                    <li><img src="./design-artifacts/products/classic-polo-tee.png" data-ProductType="tshirt3"></li>
                     <!-- <li><img src="./design-artifacts/products/sweatshirt.png"></li> -->
-                    <li><img src="./design-artifacts/products/full-hoodie.png"></li>
-                    <li><img src="./design-artifacts/products/classic-woman-tee.png"></li>
+                    <li><img src="./design-artifacts/products/full-hoodie.png"  data-ProductType="tshirt4" ></li>
+                    <li><img src="./design-artifacts/products/classic-woman-tee.png" data-ProductType="tshirt4" ></li>
                     <!-- <li><img src="./design-artifacts/products/hoodie.png"></li> -->
-                    <li><img src="./design-artifacts/products/kid-tee.png"></li>
-                    <li><img src="./design-artifacts/products/baby-body-suite.png"></li>
-                    <li><img src="./design-artifacts/products/apron.png"></li>
+                    <li><img src="./design-artifacts/products/kid-tee.png" data-ProductType="tshirt5"></li>
+                    <li><img src="./design-artifacts/products/baby-body-suite.png" data-ProductType="babysuite"></li>
+                    <li><img src="./design-artifacts/products/apron.png" data-ProductType="apron"></li>
                     <!-- <li><img src="./design-artifacts/products/mug.png"></li> -->
                     
                     <!-- <li><img src="./design-artifacts/products/mug-2.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/mug-3.png"></li> -->
-                    <li><img src="./design-artifacts/products/bag.png"></li>                    
-                    <li><img src="./design-artifacts/products/cap.png"></li>
-                    <li><img src="./design-artifacts/products/bottle.png"></li>
-                    <li><img src="./design-artifacts/products/key-chain-2.png"></li>
+                    <li><img src="./design-artifacts/products/bag.png" data-ProductType="bag"</li>                    
+                    <li><img src="./design-artifacts/products/cap.png" data-ProductType="cap"></li>
+                    <li><img src="./design-artifacts/products/bottle.png" data-ProductType="bottle"></li>
+                    <li><img src="./design-artifacts/products/key-chain-2.png" data-ProductType="keychain"></li>
                     <!-- <li><img src="./design-artifacts/products/key-chain.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/magnet-2.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/magnet.png"></li> -->
-                    <li><img src="./design-artifacts/products/mouse-pad.png"></li>
-                    <li><img src="./design-artifacts/products/pillow-sq.png"></li>
+                    <li><img src="./design-artifacts/products/mouse-pad.png" data-ProductType="mousepad"></li>
+                    <li><img src="./design-artifacts/products/pillow-sq.png" data-ProductType="pillow"></li>
                     <!-- <li><img src="./design-artifacts/products/pillow-wide.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/pillow.png"></li> -->
-                    <li><img src="./design-artifacts/products/pen-2.png"></li>
+                    <li><img src="./design-artifacts/products/pen-2.png" data-ProductType="pen"></li>
                     <!-- <li><img src="./design-artifacts/products/pencil.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/puzzle.png"></li> -->
                 </ul>
@@ -403,14 +403,15 @@
         <div id="images-catlog" class="menu-app catlog">
             <div class="menu-title">Upload Images
                 <span class="catlog-close">&times;</span>
-            </div>
-            <div id="file-drop-region">                                
-                <div id="dropzone-box">                         
-                    <input type="file" id="upload-image" class="dropzone"  >
-                </div>
-            </div>
-            <div class="slim_scroll">
-                <ul class="list-unstyled menu">                     
+            </div>            
+            <div class="file-drop-area">
+                <span class="file-msg">Drag and Drop files here</span>                
+                <input type="file" class="file-input" id="upload-images" name="image[]" multiple />
+              </div>
+
+            <div class="slim_scroll m-t-30 img-list" >
+                <ul class="upload-image-preview">                     
+                    
                 </ul>
             </div>
         </div>
@@ -698,7 +699,7 @@
 
             </div>
             <div class="action-panel">
-                <div class="canvas-wrapper" align="center">
+                <div class="canvas-wrapper" align="center">    
                     <canvas id="pro-canvas" width="950" height="625" background-color="red"></canvas>
                 </div> 
             </div>
@@ -874,6 +875,7 @@
 
 
     <script src="assets/vendor/jquery/jquery-v3.3.1.min.js"></script>
+    <script src="assets/vendor/bootstrap/js/popper.min.js"></script>
     <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
     <script src="assets/vendor/jquery-slimscroll/jquery.slimscroll.js"></script>
     <script src="assets/vendor/bootstrap-notify/bootstrap-notify.min.js"></script>   
@@ -899,9 +901,7 @@
             loadPatternImages('./design-artifacts/patterns/');
             loadShapeImages('./design-artifacts/shapes/');
             
-        })
-
-           //$("#upload-widget").dropzone({ url: "/file/post" });
+        })       
 
     </script>
 

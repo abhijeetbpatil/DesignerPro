@@ -78,6 +78,42 @@ function CustomScrollbar() {
 //     canvas.renderAll();
 // });
 
+// $('#upload-images').change(function() {    
+//     for (var i = 0; i < $(this)[0].files.length; i++) {
+//         $("#images-catlog ul.list-unstyled.menu").append('<li><img src="'+window.URL.createObjectURL(this.files[i])+'" /></li>');
+//     }
+// });
+
+var $fileInput = $('#upload-images');
+var $droparea = $('.file-drop-area');
+
+// highlight drag area
+$fileInput.on('dragenter focus click', function() {
+  $droparea.addClass('is-active');
+});
+
+// back to normal state
+$fileInput.on('dragleave blur drop', function() {
+  $droparea.removeClass('is-active');
+});
+
+// change inner text
+$fileInput.on('change', function() {
+    var html = "";
+    for (var i = 0; i < $(this)[0].files.length; i++) {
+       html += '<li class="relative"><img src="'+window.URL.createObjectURL(this.files[i])+'" /> <span class="img-remove" id="close' + i + '" onclick="remove('+ i +')" >&times;</span> </li>' ;
+    }
+    $("#images-catlog ul.upload-image-preview").append(html);
+
+    $("#images-catlog ul.upload-image-preview li img").on('click',function() {
+         alert("1");
+    });
+});
+
+function remove(id){    
+    $("#close"+ id).closest("li").remove();
+}
+
 $(".boxs-close").on('click', function(){
     var element = $(this);
     var cards = element.parents('.card');

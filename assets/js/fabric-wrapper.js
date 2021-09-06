@@ -8,7 +8,7 @@ var product_guided_img = "";
 var texturePatternBrush,diamondPatternBrush,squarePatternBrush,vLinePatternBrush,hLinePatternBrush;
 var Cw = canvas.width;
 var Ch = canvas.height;
-var selectedProduct;
+var selectedProduct; 
 
 /************** Global Variables *************/
 
@@ -55,10 +55,14 @@ function productSelection(product) {
     var product = selectedProduct[0];
     canvas.setWidth(product.CanvasWidth);
     canvas.setHeight(product.CanvasHeight);
-    canvas.backgroundColor = product.canvasBgColor;
-    canvas.setBackgroundImage(product.defaultGuideImage); 
-    //canvas.render();    
+    addCanvasBackgroundImage(product.defaultGuideImage,1,1);
+    //canvas.backgroundColor = product.canvasBgColor;
+    //canvas.setBackgroundImage(product.defaultGuideImage); 
+    canvas.requestRenderAll();    
 }
+
+
+
 
 function changeColor() {
     $("ul.color-preview li").on('click', function () {
@@ -1110,11 +1114,17 @@ function startNewDesign() {
     if (canvas.getObjects().length > 0) {
         confirm('Are you sure?')
         canvas.clear(); 
+        canvas.setWidth(Cw);
+        canvas.setHeight(Ch);
+        canvas.requestRenderAll();
         DesignProUtility.showNotificationInfo("","Canvas Cleared!");
     }
     else
     {
         canvas.clear();
+        canvas.setWidth(Cw);
+        canvas.setHeight(Ch);
+        canvas.requestRenderAll();
         DesignProUtility.showNotificationInfo("info","New Design Started ");
     }
 }
@@ -1166,35 +1176,84 @@ var ProductSettings =  {
         id: "tshirt4",
         CanvasWidth: "600",
         CanvasHeight: "600",
-        defaultGuideImage: "design-artifacts/products/full-hoodie.png",
+        defaultGuideImage: "design-artifacts/products/classic-woman-tee.png",
         canvasBgColor: "#f0f0f0"      
     },
     {
-        id: "tshirt2",
+        id: "tshirt5",
         CanvasWidth: "600",
         CanvasHeight: "600",
-        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        defaultGuideImage: "design-artifacts/products/kid-tee.png",
         canvasBgColor: "#f0f0f0"      
     },
     {
-        id: "tshirt2",
+        id: "babysuite",
         CanvasWidth: "600",
         CanvasHeight: "600",
-        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
+        defaultGuideImage: "design-artifacts/products/baby-body-suite.png",
         canvasBgColor: "#f0f0f0"      
     },
     {
-        id: "mug1",
+        id: "apron",
         CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/apron.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "bag",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/bag.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "cap",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/cap.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "bottle",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/bottle.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "keychain",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/key-chain-2.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "mousepad",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/mouse-pad.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "pillow",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/pillow-sq.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "pen",
+        CanvasWidth: "600",
+        CanvasHeight: "600",
+        defaultGuideImage: "design-artifacts/products/pen-2.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "mug",
+        CanvasWidth: "700",
         CanvasHeight: "600",
         defaultGuideImage: "design-artifacts/products/mug-1.png",
-        canvasBgColor: "#f0f0f0"      
-    },
-    {
-        id: "tshirt2",
-        CanvasWidth: "600",
-        CanvasHeight: "600",
-        defaultGuideImage: "design-artifacts/products/classic-tshirt.png",
         canvasBgColor: "#f0f0f0"      
     }],  
   };
