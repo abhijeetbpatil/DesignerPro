@@ -1,7 +1,10 @@
 /************** Global Variables *************/
 
 // create a wrapper around native canvas element (with id="pro-canvas")
-var canvas = new fabric.Canvas('pro-canvas');
+var canvas = new fabric.Canvas('pro-canvas', {
+    //uniScaleTransform: false
+});
+
 var defalutText = 'DesignPro';
 var freeDrawingMode = 'Pencil';
 var product_guided_img = "";
@@ -9,6 +12,8 @@ var texturePatternBrush,diamondPatternBrush,squarePatternBrush,vLinePatternBrush
 var Cw = canvas.width;
 var Ch = canvas.height;
 var selectedProduct; 
+
+fabric.uniScaleTransform = true;
 
 /************** Global Variables *************/
 
@@ -55,14 +60,11 @@ function productSelection(product) {
     var product = selectedProduct[0];
     canvas.setWidth(product.CanvasWidth);
     canvas.setHeight(product.CanvasHeight);
-    addCanvasBackgroundImage(product.defaultGuideImage,1,1);
+    addProductGuideImage(product.defaultGuideImage,1,1);
     //canvas.backgroundColor = product.canvasBgColor;
     //canvas.setBackgroundImage(product.defaultGuideImage); 
     canvas.requestRenderAll();    
 }
-
-
-
 
 function changeColor() {
     $("ul.color-preview li").on('click', function () {
@@ -76,17 +78,27 @@ function applyColorChange() {
 }
 
 function fontColorChange() {
-    setActiveProperty("fill", $("#font-color-selector").val());
+   setActiveProperty("fill", $("#font-color-selector").val());
 }
 
 function fontBgColorChange() {
     setActiveProperty("backgroundColor", $("#font-bg-color-selector").val());
 }
 
-function fontBorderColorChange() {
-    setActiveProperty("stroke", $("#font-border-color-selector").val());
-    setActiveProperty("strokeWidth", 2);
+function fontBorderStyleChange() {
+    setActiveProperty("stroke", $("#font-border-color-selector").val());  
+    setActiveProperty("strokeWidth", $("#font-border-width").val());
 }
+
+// function fontBorderColorChange() {
+//     setActiveProperty("stroke", $("#font-border-color-selector").val());  
+//     setActiveProperty("strokeWidth", $("#font-border-width").val());
+// }
+
+// function fontBorderWidthChange() {   
+//     setActiveProperty("strokeWidth", $("#font-border-width").val());
+//     setActiveProperty("stroke", $("#font-border-color-selector").val()); 
+// }
 
 function placedesign() {
     addImage('design-artifacts/t-shirt-designs/title-8.png', 0.45, 0.45);
@@ -959,7 +971,6 @@ function addText() {
         left: DesignProUtility.getRandomInt(350, 400),
         top: DesignProUtility.getRandomInt(350, 400),
         fontFamily: 'Calibri',
-        // angle: DesignProUtility.getRandomInt(0, 0),
         fill: '#' + DesignProUtility.getRandomColor(),
         scaleX: 0.5,
         scaleY: 0.5,
@@ -967,8 +978,21 @@ function addText() {
         originX: 'left',
         hasRotatingPoint: true,
         centerTransform: true,
-        editable: true
+        editable: true   
     });
+
+    // var textSample =  new fabric.Text('Text on a path Text on a path Text on a path v Text on a path Text on a path', {
+    //     top: 150,
+    //     left: 150,
+    //     textAlign: 'center',
+    //     charSpacing: -50,
+    //     path: new fabric.Path('M125,175 c-25,-125 125,-125 125,-25 c0,-100 150,-100 125,25 c-25,75 -100,100 -125,175 c-25,-75 -100,-100 -125,-175', {
+    //         strokeWidth: 10,
+    //         visible: true
+    //     }),
+    //     pathSide: 'left',
+    //     pathStartOffset: 0
+    // });
 
     canvas.add(textSample);
 }
@@ -1003,20 +1027,25 @@ function addImage(image, minScale, maxScale) {
             originX: 'center',
             originY: 'center'
         })
-            .scale(DesignProUtility.getRandomNumber(minScale, maxScale))
-            .setCoords();
+        .scale(DesignProUtility.getRandomNumber(minScale, maxScale))
+        .setCoords();
+        image.scaleToHeight(canvas.height * 0.4);
+        image.scaleToWidth(canvas.width * 0.4);
         canvas.add(image);
     });
 }
 
-function addCanvasBackgroundImage(image, minScale, maxScale) {
+function addProductGuideImage(image, minScale, maxScale) {
     canvas.setBackgroundImage(image, canvas.renderAll.bind(canvas), {
         scaleX: 1,
         scaleY: 1,
         left: canvas.width / 2,
         top: canvas.height / 2,
         originX: 'center',
-        originY: 'center'
+        originY: 'center',
+        class:'guidedImage',
+        id: 'guidedImage',
+        excludeFromExport: true
     });
 }
 
@@ -1254,6 +1283,27 @@ var ProductSettings =  {
         CanvasWidth: "700",
         CanvasHeight: "600",
         defaultGuideImage: "design-artifacts/products/mug-1.png",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "photo",
+        CanvasWidth: "600",
+        CanvasHeight: "400",
+        defaultGuideImage: "",
+        canvasBgColor: "#f0f0f0"      
+    },
+    {
+        id: "A4",
+        CanvasWidth: "414",
+        CanvasHeight: "585",
+        defaultGuideImage: "",
+        canvasBgColor: "#f0f0f0"
+    },
+    {
+        id: "A3",
+        CanvasWidth: "826",
+        CanvasHeight: "585",
+        defaultGuideImage: "",
         canvasBgColor: "#f0f0f0"      
     }],  
   };

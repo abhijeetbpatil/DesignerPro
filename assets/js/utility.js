@@ -99,7 +99,7 @@ var DesignProUtility = {
 
             },
             change: function () {
-                applyColorChange();
+                //applyColorChange();
             },
             palette: [["rgb(0, 0, 0)", "rgb(67, 67, 67)", "rgb(102, 102, 102)",
                                 "rgb(204, 204, 204)", "rgb(217, 217, 217)", "rgb(255, 255, 255)", "rgba(0, 255, 240, 0)"],

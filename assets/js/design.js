@@ -106,7 +106,7 @@ $fileInput.on('change', function() {
     $("#images-catlog ul.upload-image-preview").append(html);
 
     $("#images-catlog ul.upload-image-preview li img").on('click',function() {
-         alert("1");
+        addImage($(this)[0].src, 1, 1);
     });
 });
 
@@ -217,6 +217,7 @@ $("#canvas-drawing-mode").on('click',function() {
 
 })
 
+
 // $('.overlay').on('click',function() {
 //     $('.open.stretchRight').removeClass('open stretchRight');
 //     $(this).fadeOut();
@@ -280,11 +281,16 @@ function loadShapeImages(path) {
 }
  
 
-function save() {
-    this.href = canvas.toDataURL({
-        format: 'png',
-        quality: 0.8
-    });
-    this.download = 'canvas.png'
+function savetoPNG() {
+    var link = document.createElement("a");
+    link.href = rasterize(3);
+      link.download = "helloWorld.png";
+     link.click();
 }
 
+function savetoSVG() {
+    var link = document.createElement("a");
+    link.href = canvas.toDataURL({format: 'png', multiplier: 3});
+      link.download = "helloWorld.png";
+     link.click();
+}

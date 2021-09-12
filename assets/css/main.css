@@ -19096,5 +19096,5 @@ ul.upload-image-preview li img:hover {
 }
 
 div.slim_scroll.img-list {
-  max-height: calc(100vh - 170px);
+  max-height: calc(100vh - 180px);
 }

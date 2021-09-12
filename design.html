@@ -45,7 +45,7 @@
             <li class="pattern-btn"><a href="javascript:void(0);" title="Pattern"><i class="material-icons">texture</i></a></li>
             <li class="image-add-btn"><a href="javascript:void(0);"><i class="material-icons">add_a_photo</i> </a></li>
             <li>
-                <a href="javascript:save();">
+                <a href="javascript:savetoPNG();">
                     <i class="material-icons">save</i>
                 </a>
             </li>
@@ -183,7 +183,7 @@
                             <li class="tool-item full-width " title="location 3">
                                 <i class="material-icons">format_color_fill</i>
                                 <div class="inline-item-color">
-                                    <input type='color' id="font-bg-color-selector" onchange="" />
+                                    <input type='color' id="free-font-bg-color-selector" onchange="" />
                                 </div>
                             </li>
                             <li class="tool-item full-width " title="Set Opacity">
@@ -279,9 +279,9 @@
                                 <i class="material-icons">line_weight</i>
                                 <div class="inline-item-color">
                                     <input type='text' id="font-border-width" style="width: 40px;text-align: center;"
-                                        value="0" onchange="fontBorderColorChange()" />
+                                        value="0" onchange="fontBorderStyleChange()" />
                                     <input type='color' id="font-border-color-selector" style="width: 50px;"
-                                        onchange="fontBorderColorChange()" />
+                                        onchange="fontBorderStyleChange()" />
                                 </div>
                             </li>
                         </ul>
@@ -374,7 +374,10 @@
                     <!-- <li><img src="./design-artifacts/products/pillow-wide.png"></li> -->
                     <!-- <li><img src="./design-artifacts/products/pillow.png"></li> -->
                     <li><img src="./design-artifacts/products/pen-2.png" data-ProductType="pen"></li>
-                    <!-- <li><img src="./design-artifacts/products/pencil.png"></li> -->
+                    <li><img src="./design-artifacts/products/4x6.png" data-ProductType="photo"></li>
+                    <li><img src="./design-artifacts/products/A4.png" data-ProductType="A4"></li>
+                    <li><img src="./design-artifacts/products/A3.png" data-ProductType="A3"></li>
+                    
                     <!-- <li><img src="./design-artifacts/products/puzzle.png"></li> -->
                 </ul>
             </div>
