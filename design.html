@@ -44,16 +44,18 @@
             <li class="shape-btn"><a href="javascript:void(0);"><i class="material-icons">grade</i></a></li>
             <li class="pattern-btn"><a href="javascript:void(0);" title="Pattern"><i class="material-icons">texture</i></a></li>
             <li class="image-add-btn"><a href="javascript:void(0);"><i class="material-icons">add_a_photo</i> </a></li>
+            
+
+            <li><a href="javascript:set4x6Photo(0);" class="btn_overlay hidden-sm-down"><i
+                        class="material-icons"  title="4x6 Photos" >border_all</i></a></li>
+            <li><a href="javascript:void();"><i class="material-icons">3d_rotation</i></a></li>
+
             <li>
                 <a href="javascript:savetoPNG();">
                     <i class="material-icons">save</i>
                 </a>
             </li>
-
-            <li><a href="javascript:void(0);" class="btn_overlay hidden-sm-down"><i
-                        class="material-icons">search</i></a></li>
-            <li><a href="javascript:void(0);" title="Contact List"><i class="material-icons">3d_rotation</i></a></li>
-
+            
             <li><a href="javascript:void(0);"> <i class="material-icons">local_printshop</i></a></li>
             
             <li><a href="javascript:void(0);" class="fullscreen" data-provide="fullscreen"><i
@@ -703,120 +705,18 @@
             </div>
             <div class="action-panel">
                 <div class="canvas-wrapper" align="center">    
-                    <canvas id="pro-canvas" width="950" height="625" background-color="red"></canvas>
+                    <canvas id="pro-canvas" width="950" height="625" ></canvas>
                 </div> 
             </div>
         </div>
         <div class="footer-bar">
             
-            <ul class="action-bar displaynone">
-                <li class="action-caption" title="Zoom In" id="zoom-in">
-                    <i class="material-icons">zoom_in</i>
-                </li>
-                <li class="action-caption" title="Zoom Reset" id="zoom-reset">
-                    <i class="material-icons">search</i>
-                </li>
-                <li class="action-caption" title="Zoom Out" id="zoom-out">
-                    <i class="material-icons">zoom_out</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">format_bold</i>
-                </li>
-                <li class="action-caption" title="location 1">
-                    <i class="material-icons">format_italic</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">format_underlined</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">format_align_left</i>
-                </li>
-                <li class="action-caption" title="location 1">
-                    <i class="material-icons">format_align_right</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">format_align_center</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">format_align_justify</i>
-                </li>
-                <li class="action-caption" title="location 1">
-                    <i class="material-icons">border_clear</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">border_all</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">delete</i>
-                </li>
-                <li class="action-caption" title="location 1">
-                    <i class="material-icons">format_color_text</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">format_color_fill</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">text_fields</i>
-                </li>
-                <li class="action-caption" title="location 1">
-                    <i class="material-icons">opacity</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">content_copy</i>
-                </li>
-                <li class="action-caption" title="location 2">
-                    <i class="material-icons">content_paste</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">3d_rotation</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">save</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">undo</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">redo</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">gesture</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">flip_to_back</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">flip_to_front</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">grade</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">font_download</i>
-                </li>
-
+            <ul class="action-bar">                 
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">select_all</i>
                 </li>
                 <li class="action-caption" title="location 3">
-                    <i class="material-icons">border_color</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">format_paint</i>
-                </li>
-                <li class="action-caption" title="location 3">
                     <i class="material-icons">insert_photo</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">flip</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">local_printshop</i>
                 </li>
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">check</i>
@@ -824,7 +724,6 @@
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">close</i>
                 </li>
-
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">refresh</i>
                 </li>
@@ -834,27 +733,12 @@
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">gradient</i>
                 </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">texture</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">rotate_90_degrees_ccw</i>
-                </li>
-
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">rotate_90_degrees_ccw</i>
-                </li>
+                
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">photo_filter</i>
                 </li>
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">open_in_new</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">fiber_new</i>
-                </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">add_a_photo</i>
                 </li>
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">local_activity</i>
@@ -865,11 +749,6 @@
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">ondemand_video</i>
                 </li>
-                <li class="action-caption" title="location 3">
-                    <i class="material-icons">add_a_photo</i>
-                </li>
-
-
             </ul>
         </div>
     </section>

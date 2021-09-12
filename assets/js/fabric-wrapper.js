@@ -62,7 +62,7 @@ function productSelection(product) {
     canvas.setHeight(product.CanvasHeight);
     addProductGuideImage(product.defaultGuideImage,1,1);
     //canvas.backgroundColor = product.canvasBgColor;
-    //canvas.setBackgroundImage(product.defaultGuideImage); 
+    //canvas.setBackgroundImage(product.defaultGuideImage);    
     canvas.requestRenderAll();    
 }
 
@@ -719,8 +719,6 @@ function setDrawingLineShadowWidth(value) {
     }
 }
 
-
-
 function initImagePatternBrush() {
     var img = new Image();
     img.src = './design-artifacts/patterns/106360640.png';
@@ -810,8 +808,6 @@ function initImagePatternBrush() {
     };
   }
 
-
-
 function changeAngle(value) {
     var angleValue = $("#object-angle").val();
     if (value == 1) {
@@ -855,7 +851,10 @@ function Paste() {
     });
 }
 
-function Clone() {
+function Clone(offsetL, offsetT) {
+
+    offsetL = offsetL || 10;
+    offsetT = offsetT || 10;
 
     canvas.getActiveObject().clone(function (cloned) {
         _clipboard = cloned;
@@ -864,8 +863,8 @@ function Clone() {
     _clipboard.clone(function (clonedObj) {
         canvas.discardActiveObject();
         clonedObj.set({
-            left: clonedObj.left + 10,
-            top: clonedObj.top + 10,
+            left: clonedObj.left + offsetL,
+            top: clonedObj.top + offsetT,
             evented: true,
         });
         if (clonedObj.type === 'activeSelection') {
@@ -879,13 +878,15 @@ function Clone() {
         } else {
             canvas.add(clonedObj);
         }
-        _clipboard.top += 10;
-        _clipboard.left += 10;
+        _clipboard.top += offsetT;
+        _clipboard.left += offsetL;
         canvas.setActiveObject(clonedObj);
         canvas.requestRenderAll();
     });
-
+   
 }
+
+
 
 function formater() {
 
@@ -1177,6 +1178,38 @@ function BindDefaultEvent() {
         .on('selection:cleared', canvas.renderAll());
 }
 
+function set4x6Photo() { 
+    canvas.getActiveObject().scaleToHeight(200);
+    canvas.getActiveObject().scaleToWidth(140);
+    canvas.getActiveObject().set({
+        left: 75,
+        top: 100
+    });
+    canvas.renderAll();
+    
+    canvas.getActiveObject().clone(function (cloned) {
+        _clipboard = cloned;
+    });
+
+    for (let i = 1; i < 4; i++) {
+        var left = 150 * (i);
+        Clone(left, -2);
+    }
+
+    for (let i = 0; i < 4; i++) {
+        if(i == 0)
+        {
+            var left = 1;    
+        }
+        else
+        {
+            var left = 150 * (i);
+        }
+        Clone(left, 202);
+    }
+    
+    canvas.renderAll();
+}
 
 var ProductSettings =  {
     defalutColor: "",
@@ -1287,23 +1320,23 @@ var ProductSettings =  {
     },
     {
         id: "photo",
-        CanvasWidth: "600",
-        CanvasHeight: "400",
-        defaultGuideImage: "",
-        canvasBgColor: "#f0f0f0"      
+        CanvasWidth: "602",
+        CanvasHeight: "402",
+        defaultGuideImage: "./assets/images/clear.png",
+        canvasBgColor: "#f0f0f0"
     },
     {
         id: "A4",
         CanvasWidth: "414",
         CanvasHeight: "585",
-        defaultGuideImage: "",
+        defaultGuideImage: "./assets/images/clear.png",
         canvasBgColor: "#f0f0f0"
     },
     {
         id: "A3",
         CanvasWidth: "826",
         CanvasHeight: "585",
-        defaultGuideImage: "",
+        defaultGuideImage: "./assets/images/clear.png",
         canvasBgColor: "#f0f0f0"      
     }],  
   };

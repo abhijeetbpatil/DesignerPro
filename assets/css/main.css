@@ -19098,3 +19098,12 @@ ul.upload-image-preview li img:hover {
 div.slim_scroll.img-list {
   max-height: calc(100vh - 180px);
 }
+
+
+.grid-on-photo {    
+  background-image:repeating-linear-gradient(0deg, #0078ff, #0078ff 1px, transparent 1px, transparent 200px),
+         repeating-linear-gradient(-90deg, #0078ff, #0078ff 1px, transparent 1px, transparent 150px);					 
+  background-color:#FFF!important;
+  background-position: 1px 1px;  	
+  background-repeat: no-repeat;
+}
