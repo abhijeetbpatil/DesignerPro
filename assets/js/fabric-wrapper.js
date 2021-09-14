@@ -1088,18 +1088,23 @@ function shadowify() {
     var obj = canvas.getActiveObject();
     if (!obj) return;
 
+    obj.set('shadow', new fabric.Shadow({
+        color: $("#shadow-color").val(),
+        blur: $("#shadow-blur").val(),
+        offsetX: $("#shadow-offset-x").val(),
+        offsetY: $("#shadow-offset-y").val()            
+    }));
+
+    canvas.renderAll();
+}
+
+function removeShadow() {
+    var obj = canvas.getActiveObject();
+    if (!obj) return;
     if (obj.shadow) {
         obj.shadow = null;
+        canvas.renderAll();
     }
-    else {
-        obj.set('shadow', new fabric.Shadow({
-            color: 'rgba(0,0,0,0.3)',
-            blur: 10,
-            offsetX: 10,
-            offsetY: 10
-        }));
-    }
-    canvas.renderAll();
 }
 
 function gradientify() {
@@ -1171,6 +1176,13 @@ function removeSelected() {
     }
 }
 
+function deSelect(){
+    canvas.discardActiveObject();
+    canvas.requestRenderAll()
+}
+
+
+
 function BindDefaultEvent() {
     canvas
         .on('object:selected', canvas.renderAll())
@@ -1209,6 +1221,25 @@ function set4x6Photo() {
     }
     
     canvas.renderAll();
+}
+
+function moveLeft(number) {
+    canvas.getActiveObject().left = canvas.getActiveObject().left - number;
+    canvas.requestRenderAll();
+}
+
+function moveRight(number) {
+    canvas.getActiveObject().left = canvas.getActiveObject().left + number;
+    canvas.requestRenderAll();
+}
+
+function moveTop(number) {
+    canvas.getActiveObject().top = canvas.getActiveObject().top - number;
+    canvas.requestRenderAll();
+}
+function moveBottom(number) {
+    canvas.getActiveObject().top = canvas.getActiveObject().top + number;
+    canvas.requestRenderAll();
 }
 
 var ProductSettings =  {

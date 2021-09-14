@@ -279,7 +279,23 @@ function loadShapeImages(path) {
         });
     }); 
 }
- 
+
+$("#shadow-color").on('change', function () {
+    shadowify();
+})
+
+$("#shadow-blur").on('change', function () {
+    shadowify();
+})
+
+$("#shadow-offset-x").on('change', function () {
+    shadowify();
+})
+
+$("#shadow-offset-y").on('change', function () {
+    shadowify();
+})
+
 
 function savetoPNG() {
     var link = document.createElement("a");
@@ -294,3 +310,44 @@ function savetoSVG() {
       link.download = "helloWorld.png";
      link.click();
 }
+
+
+
+//https://unpkg.com/browse/hotkeys-js@3.8.7/dist/hotkeys.js
+hotkeys('right,left,up,down,ctrl+right,ctrl+left,ctrl+up,ctrl+down,del,esc,tab,backspace,space,insert,home,end', function (event, handler){
+    switch (handler.key) {
+      case 'right': moveRight(5);
+        break;
+      case 'left': moveLeft(5);
+        break;
+      case 'up': moveTop(5);
+        break;
+      case 'down': moveBottom(5);
+        break;
+      case 'ctrl+right': moveRight(1);
+        break;
+      case 'ctrl+left': moveLeft(1);
+        break;
+      case 'ctrl+up': moveTop(1);
+        break;
+      case 'ctrl+down': moveBottom(1);
+        break;
+      case 'del': removeSelected();
+        break;     
+      case 'esc': deSelect();
+        break; 
+      case 'tab': ;
+        break;    
+      case 'backspace': ;
+        break; 
+      case 'space': ;
+        break; 
+      case 'insert': ;
+        break; 
+      case 'home': ;
+        break; 
+      case 'end': ;
+        break; 
+      default: ;
+    }
+  });

@@ -290,6 +290,43 @@
 
                     </li>
 
+                    <li class="sm_menu_btm">
+                        <a href="javascript:void(0)" class="menu-toggle" ><i
+                                class="material-icons">toll</i><span>Shadow</span></a>
+                        <ul class="tool-set"> 
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <i class="material-icons">blur_on</i>
+                                <div class="inline-item">
+                                    <input type="range" min="1" max="10" step="0.1" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="shadow-blur" >  
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <i class="material-icons">arrow_forward</i>
+                                <div class="inline-item">
+                                    <input type="range" min="1" max="10" step="0.1" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="shadow-offset-x" >  
+                                </div>
+                            </li> 
+                            <li class="tool-item full-width " title="Set Opacity">
+                                <i class="material-icons">arrow_downward</i>
+                                <div class="inline-item">
+                                    <input type="range" min="1" max="10" step="0.1" value="0" style="margin-top: 3px;width: 120px;"
+                                    class="slider" id="shadow-offset-y" >  
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <i class="material-icons">format_color_fill</i>
+                                <div class="inline-item-color">
+                                    <input type='color' id="shadow-color"  />
+                                </div>
+                            </li>
+                            <li class="tool-item full-width " title="location 3">
+                                <a href="javascript:removeShadow()" style="margin-top:-5px;">Remove Shadow</a>
+                            </li>
+                        </ul>
+                    </li>
+
                     <li><a href="#" title="Group Selected Items" onclick="groupObjects()"><i
                                 class="material-icons">format_shapes</i><span>Group</span></a>
                     </li>
@@ -711,7 +748,7 @@
         </div>
         <div class="footer-bar">
             
-            <ul class="action-bar">                 
+            <ul class="action-bar displaynone">                 
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">select_all</i>
                 </li>
@@ -749,6 +786,17 @@
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">ondemand_video</i>
                 </li>
+                <!--
+                    aspect_ratio
+                    all_out
+                    lock_open/lock_outline
+                    rounded_corner
+                    settings_overscan
+                    toll
+                    fiber_smart_record
+                    queue
+
+                -->
             </ul>
         </div>
     </section>
@@ -766,7 +814,7 @@
     <script src="assets/vendor/spectrum/spectrum.min.js"></script>
     <script src="assets/vendor/fabric/fabric.js"></script>
     <script src="assets/vendor/fabric/fabric-undo-redo.js"></script>
-    <!-- <script src="assets/vendor/dropzone/dropzone.min.js"></script> -->
+    <script src="assets/js/hotkeys.min.js"></script>
     <script src="assets/js/admin.js"></script>
     <script src="assets/js/fullscreen.js"></script>
     <script src="assets/js/utility.js"></script>
@@ -783,7 +831,8 @@
             loadPatternImages('./design-artifacts/patterns/');
             loadShapeImages('./design-artifacts/shapes/');
             
-        })       
+        })  
+
 
     </script>
 
