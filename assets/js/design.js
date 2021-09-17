@@ -297,6 +297,21 @@ $("#shadow-offset-y").on('change', function () {
 })
 
 
+function toggel3DView() {
+
+    if($(".action-panel").hasClass('displaynone'))
+    {
+        $(".action-panel").removeClass('displaynone');
+        $(".3d-action-panel").addClass('displaynone');
+    }
+    else
+    {
+        $(".action-panel").addClass('displaynone');
+        $(".3d-action-panel").removeClass('displaynone');
+    }
+}
+
+
 function savetoPNG() {
     var link = document.createElement("a");
     link.href = rasterize(3);

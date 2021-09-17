@@ -48,7 +48,7 @@
 
             <li><a href="javascript:set4x6Photo(0);" class="btn_overlay hidden-sm-down"><i
                         class="material-icons"  title="4x6 Photos" >border_all</i></a></li>
-            <li><a href="javascript:void();"><i class="material-icons">3d_rotation</i></a></li>
+            <li><a href="javascript:toggel3DView();"><i class="material-icons">3d_rotation</i></a></li>
 
             <li>
                 <a href="javascript:savetoPNG();">
@@ -730,7 +730,6 @@
     <section class="content">
         <div class="body">
             <div class="header-bar">
-
                 <ul class="action-bar displaynone">
 
                     <li class="action-caption" title="location 3">
@@ -738,16 +737,19 @@
                     </li>
                      
                 </ul>
-
             </div>
             <div class="action-panel">
                 <div class="canvas-wrapper" align="center">    
                     <canvas id="pro-canvas" width="950" height="625" ></canvas>
                 </div> 
             </div>
+            <div class="3d-action-panel displaynone" id="main-view" >
+                <div class="canvas-wrapper" align="center">    
+                    <canvas id="3d-action-canvas" width="950" height="625" style="background-color: red;" ></canvas>                    
+                </div> 
+            </div>
         </div>
         <div class="footer-bar">
-            
             <ul class="action-bar displaynone">                 
                 <li class="action-caption" title="location 3">
                     <i class="material-icons">select_all</i>
@@ -815,6 +817,9 @@
     <script src="assets/vendor/fabric/fabric.js"></script>
     <script src="assets/vendor/fabric/fabric-undo-redo.js"></script>
     <script src="assets/js/hotkeys.min.js"></script>
+    <script src="assets/js/three.min.js"></script>
+    <script src="assets/js/webgl.js"></script>
+    <script src="assets/js/threed-viewer.js"></script>
     <script src="assets/js/admin.js"></script>
     <script src="assets/js/fullscreen.js"></script>
     <script src="assets/js/utility.js"></script>
@@ -830,9 +835,11 @@
             DesignProUtility.CreateColorPalet();
             loadPatternImages('./design-artifacts/patterns/');
             loadShapeImages('./design-artifacts/shapes/');
-            
+            //objectVisualizer.initApp('mug.json','design-1.jpg');            
         })  
 
+
+        
 
     </script>
 
