@@ -1,3 +1,5 @@
+//https://mrdoob.github.io/omggif-example/
+
 var objectVisualizer = function () {
 
 	var mainOption = {
@@ -29,18 +31,10 @@ var objectVisualizer = function () {
 		return va + ((vb - va) * vv);
 	}
 	
-	var colors = document.getElementsByClassName(mainOption.colorElement);
-	for (var i = 0; i < colors.length; i++) {
-		colors[i].addEventListener('click', ColorChange, false);
-	}
-
-	function ColorChange() {
-		objColor = this.getAttribute("data-value") ? this.getAttribute("data-value") : mainOption.objColor;
+	function colorChange(colorValue) {
+		objColor = colorValue ? colorValue : mainOption.objColor;
 		if (animMesh) animMesh.rebuildTexture();
 	}
-
-	//document.getElementById("btn-start").addEventListener('click', autoRotateStart);
-	//document.getElementById("btn-stop").addEventListener('click', autoRotateStop);
 
 	function initGraph() {
 		canvas = document.getElementById(mainOption.canvasId);
@@ -219,8 +213,135 @@ var objectVisualizer = function () {
 		clearInterval(autoRotateActivity);
 	}
 
+	/*
+	function generateGIF( element, renderFunction, duration = 1, fps = 30 ) {
+
+		const frames = duration * fps;
+
+		const canvas = document.createElement( 'canvas' );
+		canvas.width = element.width;
+		canvas.height = element.height;
+
+		const context = canvas.getContext( '2d' );
+
+		const buffer = new Uint8Array( canvas.width * canvas.height * frames * 5 );
+		const pixels = new Uint8Array( canvas.width * canvas.height );
+		const writer = new GifWriter( buffer, canvas.width, canvas.height, { loop: 0 } );
+
+		let current = 0;
+
+		return new Promise( async function addFrame( resolve ) {
+
+			renderFunction( current / frames );
+
+			context.drawImage( element, 0, 0 );
+
+			const data = context.getImageData( 0, 0, canvas.width, canvas.height ).data;
+
+			const palette = [];
+
+			for ( var j = 0, k = 0, jl = data.length; j < jl; j += 4, k ++ ) {
+
+				const r = Math.floor( data[ j + 0 ] * 0.1 ) * 10;
+				const g = Math.floor( data[ j + 1 ] * 0.1 ) * 10;
+				const b = Math.floor( data[ j + 2 ] * 0.1 ) * 10;
+				const color = r << 16 | g << 8 | b << 0;
+
+				const index = palette.indexOf( color );
+
+				if ( index === -1 ) {
+
+					pixels[ k ] = palette.length;
+					palette.push( color );
+
+				} else {
+
+					pixels[ k ] = index;
+
+				}
+
+			}
+
+			// Force palette to be power of 2
+
+			let powof2 = 1;
+			while ( powof2 < palette.length ) powof2 <<= 1;
+			palette.length = powof2;
+
+
+			const delay = 100 / fps; // Delay in hundredths of a sec (100 = 1s)
+			const options = { palette: new Uint32Array( palette ), delay: delay };
+			writer.addFrame( 0, 0, canvas.width, canvas.height, pixels, options );
+
+			current ++;
+
+			progress.value = current / frames;
+
+			if ( current < frames ) {
+
+				await setTimeout( addFrame, 0, resolve );
+
+			} else {
+
+				resolve( buffer.subarray( 0, writer.end() ) );
+
+			}
+
+		});
+
+	}
+
+	const canvasthreview = document.getElementById( '3d-action-canvas' );
+	const button = document.getElementById( 'save3d' );
+	const progress = document.getElementById( 'progress' );
+
+	button.addEventListener( 'click', async function () {
+
+		button.style.display = 'none';
+		progress.style.display = '';
+
+		// Generate
+
+		const buffer = await generateGIF( canvas, render, 4, 30 );
+
+		button.style.display = '';
+		progress.style.display = 'none';
+
+		// Download
+
+		const blob = new Blob( [ buffer ], { type: 'image/gif' } );
+
+		const link = document.createElement( 'a' );
+		link.href = URL.createObjectURL( blob );
+		link.download = 'animation.gif';
+		link.dispatchEvent( new MouseEvent( 'click' ) );
+
+	} );
+
+	function render( progress ) {
+
+		// progress goes from 0 to 1
+		renderer.render( scene, camera );
+
+	}
+
+	function animation( time ) {
+		if ( progress.style.display === 'none' ) {
+			// Only render when not generating
+			render( ( time / 5000 ) % 1 );
+		}
+		requestAnimationFrame( animation );
+	}
+	*/
+
+
 	return {
         initApp: initApp,
+		autoRotateStart:autoRotateStart,
+		autoRotateStop:autoRotateStop,
+		colorChange:colorChange,
+		initGraph:initGraph,
+		//exportGif:exportGif
     };
 
 }();

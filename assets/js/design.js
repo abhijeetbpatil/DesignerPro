@@ -296,6 +296,20 @@ $("#shadow-offset-y").on('change', function () {
     shadowify();
 })
 
+$("#play3ddesign").on('click', function(){
+    objectVisualizer.autoRotateStart();
+});
+
+$("#pause3ddesign").on('click', function(){
+    objectVisualizer.autoRotateStop();
+});
+
+$("#change3DObjectColor li").on('click', function(){
+    var value = $(this).attr('data-color');
+    objectVisualizer.colorChange(value);
+});
+
+ 
 
 function toggel3DView() {
 

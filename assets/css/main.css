@@ -19107,3 +19107,20 @@ div.slim_scroll.img-list {
   background-position: 1px 1px;  	
   background-repeat: no-repeat;
 }
+
+#main-view {
+  position: relative;  
+  min-height: 650px;
+  margin: 0px auto;
+  max-width: 950px!important;
+}
+
+#main-view .canvas-wrapper {
+  position: absolute;
+}
+
+#main-view .action-bar {
+  position: absolute;
+  margin-top: -47px;
+  margin-left: 5px;
+}

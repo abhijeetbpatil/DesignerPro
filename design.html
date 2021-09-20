@@ -111,11 +111,13 @@
                         <ul class="tool-set color-preview">
                             <li class="tool-item" title="White" data-color="#ffffff"
                                 style="background-color:#ffffff;border: solid 1px #CCC;"></li>
-                            <li class="tool-item" title="Gray" data-color="#f0f0f0" style="background-color:#f0f0f0;">
+                            <li class="tool-item" title="Gray" data-color="#f0f0f0" 
+                                style="background-color:#f0f0f0;">
                             </li>
                             <li class="tool-item" title="Charcoal" data-color="#5b5b5b"
                                 style="background-color:#5b5b5b;"></li>
-                            <li class="tool-item" title="Black" data-color="#222222" style="background-color:#222222;">
+                            <li class="tool-item" title="Black" data-color="#222222"
+                                style="background-color:#222222;">
                             </li>
                             <li class="tool-item" title="Heather Orange" data-color="#fc8d74"
                                 style="background-color:#fc8d74;"></li>
@@ -745,8 +747,34 @@
             </div>
             <div class="3d-action-panel displaynone" id="main-view" >
                 <div class="canvas-wrapper" align="center">    
-                    <canvas id="3d-action-canvas" width="950" height="625" style="background-color: red;" ></canvas>                    
-                </div> 
+                    <canvas id="3d-action-canvas" width="950" height="625"  ></canvas>  
+                    <progress id="progress" value="0" max="1" style="display:none"></progress> 
+                    <ul class="action-bar" >                 
+                        <li class="action-caption" title="Play">
+                            <i class="material-icons" id="play3ddesign" >play_arrow</i>
+                        </li>
+                        <li class="action-caption" title="Pause">
+                            <i class="material-icons" id="pause3ddesign" >pause</i>
+                        </li>  
+                        <li class="action-caption" title="Pause">
+                            <i class="material-icons" id="save3d" >save</i>
+                        </li>                                                
+                    </ul>
+                    <ul class="action-bar" style="right: 5px;" id="change3DObjectColor" > 
+                        <li class="tool-item" title="White" data-color="#ffffff"
+                            style="background-color:#ffffff;"></li>   
+                        <li class="tool-item" title="Black" data-color="#222222"
+                            style="background-color:#222222;"></li>
+                        <li class="tool-item" title="Cherry Red" data-color="#c50404"
+                            style="background-color:#c50404;"></li>
+                        <li class="tool-item" title="Irish Green" data-color="#1f6522"
+                                style="background-color:#1f6522;"></li>
+                        <li class="tool-item" title="Antique Sapphire" data-color="#0f77c0"
+                            style="background-color:#0f77c0;"></li>
+                        <li class="tool-item" title="Citrus Yellow" data-color="#ffff00" 
+                            style="background-color:#ffff00;"></li>
+                    </ul>
+                </div>                 
             </div>
         </div>
         <div class="footer-bar">
@@ -817,6 +845,7 @@
     <script src="assets/vendor/fabric/fabric.js"></script>
     <script src="assets/vendor/fabric/fabric-undo-redo.js"></script>
     <script src="assets/js/hotkeys.min.js"></script>
+    <script src="assets/js/omggif.js"></script>
     <script src="assets/js/three.min.js"></script>
     <script src="assets/js/webgl.js"></script>
     <script src="assets/js/threed-viewer.js"></script>
@@ -835,7 +864,7 @@
             DesignProUtility.CreateColorPalet();
             loadPatternImages('./design-artifacts/patterns/');
             loadShapeImages('./design-artifacts/shapes/');
-            //objectVisualizer.initApp('mug.json','design-1.jpg');            
+            objectVisualizer.initApp('mug.json','design-1.jpg');            
         })  
 
 
